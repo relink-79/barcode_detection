@@ -20,27 +20,35 @@ except ImportError:
 
 MODEL_URL = "https://huggingface.co/Piero2411/YOLOV8s-Barcode-Detection/resolve/main/YOLOV8s_Barcode_Detection.pt"
 MODEL_FILENAME = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "YOLOV8s_Barcode_Detection.pt")
+                              "models", "YOLOV8s_Barcode_Detection.pt")
 logger = logging.getLogger(__name__)
 
 def download_model_if_needed(model_path=MODEL_FILENAME):
+    model_path = os.path.abspath(os.fspath(model_path))
     if os.path.exists(model_path) and os.path.getsize(model_path) > 1000000:
         print(f"[BarcodeEngine] Found existing model file: {model_path}")
         return model_path
     
     print(f"[BarcodeEngine] Downloading YOLOv8s Barcode model from Hugging Face...")
+    temporary_path = model_path + ".part"
     try:
-        response = requests.get(MODEL_URL, stream=True, timeout=30)
-        response.raise_for_status()
-        with open(model_path, 'wb') as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                if chunk:
-                    f.write(chunk)
+        os.makedirs(os.path.dirname(model_path), exist_ok=True)
+        with requests.get(MODEL_URL, stream=True, timeout=30) as response:
+            response.raise_for_status()
+            with open(temporary_path, 'wb') as f:
+                for chunk in response.iter_content(chunk_size=8192):
+                    if chunk:
+                        f.write(chunk)
+        if os.path.getsize(temporary_path) <= 1000000:
+            raise ValueError("Downloaded model is incomplete or invalid")
+        os.replace(temporary_path, model_path)
         print(f"[BarcodeEngine] Model downloaded successfully to {model_path}")
         return model_path
     except Exception as e:
+        if os.path.exists(temporary_path):
+            os.remove(temporary_path)
         print(f"[BarcodeEngine] Warning: Could not download Hugging Face model: {e}")
-        raise RuntimeError("Could not download the barcode detection model") from e
+        raise RuntimeError(f"Could not download the barcode detection model to {model_path}") from e
 
 class BarcodeEngine:
     def __init__(self, model_path=None, conf_thresh=0.15, full_scan_interval=0.5, imgsz=1280):
