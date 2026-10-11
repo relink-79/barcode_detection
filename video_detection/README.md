@@ -1,7 +1,8 @@
 # 영상 바코드 검출
 
 프로젝트 루트의 `video/` 폴더에 있는 영상을 이름순으로 읽어 바코드를 검출합니다.
-웹캠을 사용하지 않습니다. `.venv`와 `yolo8vs`의 바코드 엔진·모델을 공유합니다.
+웹캠을 사용하지 않습니다. 프로젝트 루트의 `.venv`를 사용하며,
+바코드 엔진·패키지 목록·모델은 모두 `video_detection` 안에서 관리합니다.
 
 ## 설치 및 실행
 
@@ -9,13 +10,16 @@
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\yolo8vs\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\video_detection\requirements.txt
 .\.venv\Scripts\python.exe .\video_detection\main.py
 ```
 
 `video_detection` 폴더에서 `..\.venv\Scripts\python.exe main.py`로 실행해도 됩니다.
-기본 모델은 `yolo8vs/models/YOLOV8s_Barcode_Detection.pt`입니다.
-모델이 없으면 해당 위치에 자동 다운로드합니다.
+기본 모델은 `video_detection/models/YOLOV8s_Barcode_Detection.pt`입니다.
+모델이 없으면 첫 실행 때 Hugging Face에서 해당 위치에 자동 다운로드합니다.
+`models` 폴더도 자동 생성하며, 이미 모델이 있으면 다시 다운로드하지 않습니다.
+모델 파일은 Git 업로드에서 제외됩니다. 첫 다운로드에는 인터넷 연결이 필요합니다.
+엔진을 수정하려면 이 폴더의 `barcode_engine.py`를 수정하세요.
 
 - 초록색 박스: 바코드 값을 읽음. 콘솔과 CSV에 결과를 기록합니다.
 - 주황색 박스: 위치 검출 성공, 값 읽기 실패.

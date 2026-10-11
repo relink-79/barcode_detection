@@ -8,8 +8,10 @@ import sys
 import cv2
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT / "yolo8vs"))
-from barcode_engine import BarcodeEngine
+if __package__:
+    from .barcode_engine import BarcodeEngine
+else:
+    from barcode_engine import BarcodeEngine
 
 VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".wmv", ".m4v", ".webm"}
 WINDOW_NAME = "Video Barcode Detection - q: quit, n: next video"
