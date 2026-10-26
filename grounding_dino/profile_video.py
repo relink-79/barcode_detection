@@ -31,6 +31,16 @@ def tensor_devices(value: Any) -> list[str]:
     return []
 
 
+def tensor_bytes(value: Any) -> int:
+    if isinstance(value, torch.Tensor):
+        return value.numel() * value.element_size()
+    if isinstance(value, Mapping):
+        return sum(tensor_bytes(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return sum(tensor_bytes(item) for item in value)
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Profile Grounding DINO CPU and CUDA operations on one video frame."
@@ -103,36 +113,43 @@ def main() -> None:
 
     def run_one_frame(profile_context: Any | None = None) -> dict[str, Any]:
         stage_devices: dict[str, Any] = {}
+        stage_memory: dict[str, int] = {}
         with record_function("stage/video_decode_opencv_cpu"):
             cap.set(cv2.CAP_PROP_POS_FRAMES, args.frame_index)
             ok, frame = cap.read()
             if not ok:
                 raise OSError(f"Could not decode frame {args.frame_index}.")
         stage_devices["decoded_frame"] = "CPU (OpenCV)"
+        stage_memory["decoded_frame_cpu_bytes"] = int(frame.nbytes)
 
         with record_function("stage/image_and_text_preprocess_cpu"):
             if args.roi:
                 x1, y1, x2, y2 = args.roi
                 frame = frame[y1:y2, x1:x2]
+            stage_memory["roi_bgr_frame_cpu_bytes"] = int(frame.nbytes)
             image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            stage_memory["pil_rgb_image_cpu_bytes"] = image.width * image.height * 3
             inputs = processor(
                 images=image,
                 text=[[args.prompt]],
                 return_tensors="pt",
             )
         stage_devices["processor_output_before_transfer"] = tensor_devices(inputs)
+        stage_memory["processor_tensors_cpu_bytes"] = tensor_bytes(inputs)
 
         with record_function("stage/host_to_device_transfer"):
             inputs = inputs.to(device)
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
         stage_devices["model_inputs"] = tensor_devices(inputs)
+        stage_memory["model_input_tensors_device_bytes"] = tensor_bytes(inputs)
 
         with record_function("stage/model_forward"):
             with torch.inference_mode():
                 outputs = model(**inputs)
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
+        stage_memory["model_output_tensors_device_bytes"] = tensor_bytes(outputs)
         stage_devices["model_parameters"] = sorted(
             {str(parameter.device) for parameter in model.parameters()}
         )
@@ -150,10 +167,17 @@ def main() -> None:
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
         stage_devices["postprocess_output"] = tensor_devices(result)
+        stage_memory["postprocess_tensors_device_bytes"] = tensor_bytes(result)
 
         with record_function("stage/python_detection_extraction_cpu"):
             boxes = result["boxes"].detach().cpu().tolist()
             scores = result["scores"].detach().cpu().tolist()
+            stage_memory["detection_boxes_cpu_bytes"] = (
+                result["boxes"].shape[0] * result["boxes"].element_size() * 4
+            )
+            stage_memory["detection_scores_cpu_bytes"] = (
+                result["scores"].shape[0] * result["scores"].element_size()
+            )
             labels = [str(label) for label in result["labels"]]
             detections = [
                 {"label": label, "score": score, "box": box}
@@ -163,11 +187,19 @@ def main() -> None:
             "image_size": [image.width, image.height],
             "detections": len(detections),
             "stage_devices": stage_devices,
+            "stage_memory_bytes": stage_memory,
         }
 
     # Warm up CUDA/context, transformer kernels, and allocator before collecting a trace.
     for _ in range(args.warmup):
         run_one_frame()
+
+    gpu_memory = None
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+        allocated_before = torch.cuda.memory_allocated(device)
+        reserved_before = torch.cuda.memory_reserved(device)
+        torch.cuda.reset_peak_memory_stats(device)
 
     activities = [ProfilerActivity.CPU]
     if device.type == "cuda":
@@ -179,6 +211,24 @@ def main() -> None:
         with_stack=False,
     ) as prof:
         result = run_one_frame()
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+        free_bytes, total_bytes = torch.cuda.mem_get_info(device)
+        peak_allocated = torch.cuda.max_memory_allocated(device)
+        gpu_memory = {
+            "model_parameter_bytes": sum(
+                parameter.numel() * parameter.element_size()
+                for parameter in model.parameters()
+            ),
+            "allocated_before_frame_bytes": allocated_before,
+            "allocated_after_frame_bytes": torch.cuda.memory_allocated(device),
+            "peak_allocated_bytes": peak_allocated,
+            "peak_increment_over_baseline_bytes": max(0, peak_allocated - allocated_before),
+            "reserved_before_frame_bytes": reserved_before,
+            "peak_reserved_bytes": torch.cuda.max_memory_reserved(device),
+            "device_total_bytes": total_bytes,
+            "device_free_after_frame_bytes": free_bytes,
+        }
     prof.export_chrome_trace(str(export_trace_path))
     if export_trace_path != trace_path:
         shutil.copyfile(export_trace_path, trace_path)
@@ -201,6 +251,8 @@ def main() -> None:
         "prompt": args.prompt,
         "roi": args.roi,
         "observed_devices": result["stage_devices"],
+        "observed_tensor_memory_bytes": result["stage_memory_bytes"],
+        "gpu_memory": gpu_memory,
         "profile_trace": str(trace_path),
         "cpu_operator_table": cpu_table,
         "cuda_operator_table": device_table,
@@ -213,6 +265,11 @@ def main() -> None:
     print(f"detections={result['detections']}")
     print("\nTensor placement by stage:")
     print(json.dumps(result["stage_devices"], ensure_ascii=False, indent=2))
+    print("\nTensor bytes by stage:")
+    print(json.dumps(result["stage_memory_bytes"], ensure_ascii=False, indent=2))
+    if gpu_memory:
+        print("\nCUDA allocator and device memory:")
+        print(json.dumps(gpu_memory, ensure_ascii=False, indent=2))
     print(f"\nProfiler trace: {trace_path}")
     print(f"Profiler summary: {report_path}")
     print("\nTop CPU operators:")

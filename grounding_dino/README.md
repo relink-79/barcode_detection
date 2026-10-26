@@ -57,3 +57,5 @@ python .\grounding_dino\profile_video.py `
 Omit `--model` and `--local-files-only` to load the default model ID from Hugging Face.
 
 Open the generated `grounding_dino/outputs/grounding_dino_cpu_cuda_trace.json` in `chrome://tracing` or Perfetto. The trace adds profiling overhead; use the normal detector's timing report for FPS. Video decoding, color conversion, and Transformers preprocessing are CPU work; the model's tensor operations run on CUDA when the parameters and inputs are on `cuda`. Postprocessing can mix Python/CPU work with tensor operations, and converting boxes to Python values can synchronize GPU results back to the CPU.
+
+The accompanying summary JSON reports CPU/GPU tensor sizes, model parameter memory, and PyTorch CUDA allocator peak usage. These allocation figures show live/reserved VRAM, not GPU DRAM read/write bandwidth; use NVIDIA Nsight Compute for per-kernel bandwidth and cache counters.
