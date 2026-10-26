@@ -78,14 +78,21 @@ def main() -> None:
     parser.add_argument("--min-aspect", type=float, default=2.5)
     parser.add_argument("--max-area-fraction", type=float, default=0.015)
     parser.add_argument("--device", choices=("cuda", "cpu", "auto"), default="cuda")
+    parser.add_argument("--min-width-px", type=float, default=30.0)
+    parser.add_argument("--min-height-px", type=float, default=8.0)
     parser.add_argument("--output-video", type=Path)
     parser.add_argument("--output-json", type=Path)
     args = parser.parse_args()
 
     if args.stride < 1:
         parser.error("--stride must be >= 1")
-    if args.min_aspect < 0 or args.max_area_fraction <= 0:
-        parser.error("--min-aspect must be >= 0 and --max-area-fraction must be > 0")
+    if (
+        args.min_aspect < 0
+        or args.max_area_fraction <= 0
+        or args.min_width_px < 0
+        or args.min_height_px < 0
+    ):
+        parser.error("filter dimensions/aspect must be >= 0 and max-area-fraction must be > 0")
     if not args.video.is_file():
         raise FileNotFoundError(f"Video not found: {args.video}")
     if args.device == "cuda" and not torch.cuda.is_available():
@@ -239,8 +246,8 @@ def main() -> None:
                     raw_detections.append(row)
                     area_fraction = (box_width * box_height) / (width * height)
                     if (
-                        box_width >= 30
-                        and box_height >= 8
+                        box_width >= args.min_width_px
+                        and box_height >= args.min_height_px
                         and box_width / max(box_height, 1.0) >= args.min_aspect
                         and area_fraction <= args.max_area_fraction
                     ):
@@ -335,8 +342,8 @@ def main() -> None:
         "thresholds": {"box": args.box_threshold, "text": args.text_threshold},
         "candidate_filter": {
             "roi_xyxy": list(roi) if roi else None,
-            "min_width_px": 30,
-            "min_height_px": 8,
+            "min_width_px": args.min_width_px,
+            "min_height_px": args.min_height_px,
             "min_width_to_height_ratio": args.min_aspect,
             "max_box_area_fraction": args.max_area_fraction,
         },

@@ -36,7 +36,7 @@ python .\grounding_dino\detect_video.py `
 - `--roi X1 Y1 X2 Y2` limits inference to a region in source-frame pixels. Omit it to use the full frame.
 - `--stride N` runs inference on every Nth frame while preserving the source video frame rate in the output.
 - `--box-threshold` and `--text-threshold` control the Grounding DINO candidate thresholds.
-- `--min-aspect` and `--max-area-fraction` filter boxes by shape and frame area. Adjust them if the barcode orientation or size differs.
+- `--min-aspect`, `--min-width-px`, `--min-height-px`, and `--max-area-fraction` filter boxes by shape and frame area. Adjust these for vertical or small barcodes.
 - `--output-video` and `--output-json` set output paths. Defaults are written under `grounding_dino/outputs/`.
 
 The annotated video is encoded as H.264. The JSON includes the boxes, device, throughput, and mean/median/p95 time for preprocessing, transfer, model forward, and postprocessing.
