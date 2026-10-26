@@ -40,3 +40,20 @@ python .\grounding_dino\detect_video.py `
 - `--output-video` and `--output-json` set output paths. Defaults are written under `grounding_dino/outputs/`.
 
 The annotated video is encoded as H.264. The JSON includes the boxes, device, throughput, and mean/median/p95 time for preprocessing, transfer, model forward, and postprocessing.
+
+## Profile CPU and GPU work
+
+`profile_video.py` runs one warmed-up frame through PyTorch Profiler and exports a Chrome trace. It reports tensor placement and the largest CPU and CUDA operators.
+
+```powershell
+python .\grounding_dino\profile_video.py `
+  --video "C:\path\to\input.mp4" `
+  --model "C:\path\to\grounding-dino-tiny" `
+  --local-files-only `
+  --frame-index 100 `
+  --roi 800 0 1600 1080
+```
+
+Omit `--model` and `--local-files-only` to load the default model ID from Hugging Face.
+
+Open the generated `grounding_dino/outputs/grounding_dino_cpu_cuda_trace.json` in `chrome://tracing` or Perfetto. The trace adds profiling overhead; use the normal detector's timing report for FPS. Video decoding, color conversion, and Transformers preprocessing are CPU work; the model's tensor operations run on CUDA when the parameters and inputs are on `cuda`. Postprocessing can mix Python/CPU work with tensor operations, and converting boxes to Python values can synchronize GPU results back to the CPU.
