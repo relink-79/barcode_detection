@@ -1,0 +1,9 @@
+outputs/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pt
+*.pth
+*.safetensors
+__pycache__/

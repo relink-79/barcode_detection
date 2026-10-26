@@ -1,0 +1,42 @@
+# Grounding DINO video barcode detection
+
+This folder runs Grounding DINO on a video, draws barcode-like candidate boxes, and saves timing data for each inference stage. Grounding DINO localizes image regions from a text prompt; it does not decode barcode contents.
+
+## Requirements
+
+- Windows with an NVIDIA GPU and a CUDA-enabled PyTorch build
+- Python 3.10 or newer
+- Internet access on the first run to download the model from Hugging Face
+
+The model weights are cached by Transformers and are intentionally not stored in this repository.
+
+## Run in the DLG environment
+
+From the repository root:
+
+```powershell
+conda activate DLG
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA unavailable')"
+python -m pip install -r .\grounding_dino\requirements.txt
+python .\grounding_dino\detect_video.py --video "C:\path\to\input.mp4"
+```
+
+The default model is `IDEA-Research/grounding-dino-tiny`. To use the larger model, pass `--model-id IDEA-Research/grounding-dino-base`. Use `--device cpu` only when CUDA is unavailable.
+
+## Options
+
+```powershell
+python .\grounding_dino\detect_video.py `
+  --video "C:\path\to\input.mp4" `
+  --prompt "a barcode on a book spine" `
+  --roi 800 0 1600 1080 `
+  --stride 1
+```
+
+- `--roi X1 Y1 X2 Y2` limits inference to a region in source-frame pixels. Omit it to use the full frame.
+- `--stride N` runs inference on every Nth frame while preserving the source video frame rate in the output.
+- `--box-threshold` and `--text-threshold` control the Grounding DINO candidate thresholds.
+- `--min-aspect` and `--max-area-fraction` filter boxes by shape and frame area. Adjust them if the barcode orientation or size differs.
+- `--output-video` and `--output-json` set output paths. Defaults are written under `grounding_dino/outputs/`.
+
+The annotated video is encoded as H.264. The JSON includes the boxes, device, throughput, and mean/median/p95 time for preprocessing, transfer, model forward, and postprocessing.
