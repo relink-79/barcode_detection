@@ -4,29 +4,32 @@ This folder runs Grounding DINO on a video, draws barcode-like candidate boxes, 
 
 ## Requirements
 
-- Windows with an NVIDIA GPU and a CUDA-enabled PyTorch build
-- Python 3.10 or newer
+- Windows; an NVIDIA GPU and a CUDA-enabled PyTorch build for GPU execution
+- Python 3.12 (the locally verified environment)
 - Internet access on the first run to download the model from Hugging Face
 
 The model weights are cached by Transformers and are intentionally not stored in this repository.
 
-## Run in the DLG environment
+## Install and run
 
 From the repository root:
 
 ```powershell
-conda activate DLG
-python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA unavailable')"
-python -m pip install -r .\grounding_dino\requirements.txt
-python .\grounding_dino\detect_video.py --video "C:\path\to\input.mp4"
+py -3.12 -m venv .venv-dino
+# Install PyTorch first as explained below, then install the detector dependencies.
+.\.venv-dino\Scripts\python.exe -m pip install -r .\grounding_dino\requirements.txt
+.\.venv-dino\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA unavailable')"
+.\.venv-dino\Scripts\python.exe .\grounding_dino\detect_video.py --video "video/연속촬영.mp4"
 ```
+
+Before installing the requirements, use the [official PyTorch installation selector](https://pytorch.org/get-started/locally/) with `.\.venv-dino\Scripts\python.exe -m pip` to install the CPU or CUDA build for your machine. For the commands below, `python` refers to this environment's interpreter.
 
 The default model is `IDEA-Research/grounding-dino-tiny`. To use the larger model, pass `--model-id IDEA-Research/grounding-dino-base`. Use `--device cpu` only when CUDA is unavailable.
 
 ## Options
 
 ```powershell
-python .\grounding_dino\detect_video.py `
+.\.venv-dino\Scripts\python.exe .\grounding_dino\detect_video.py `
   --video "C:\path\to\input.mp4" `
   --prompt "a barcode on a book spine" `
   --roi 800 0 1600 1080 `
@@ -46,7 +49,7 @@ The annotated video is encoded as H.264. The JSON includes the boxes, device, th
 `profile_video.py` runs one warmed-up frame through PyTorch Profiler and exports a Chrome trace. It reports tensor placement and the largest CPU and CUDA operators.
 
 ```powershell
-python .\grounding_dino\profile_video.py `
+.\.venv-dino\Scripts\python.exe .\grounding_dino\profile_video.py `
   --video "C:\path\to\input.mp4" `
   --model "C:\path\to\grounding-dino-tiny" `
   --local-files-only `

@@ -1,9 +1,9 @@
 # 웹캠 바코드 검출
 
-Windows 웹캠을 실시간 처리합니다. Python 3.13을 사용하는 프로젝트 루트에서 설치합니다.
+Windows 웹캠을 실시간 처리합니다. 아래는 Python 3.12를 사용하는 프로젝트 루트 기준 명령입니다.
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r .\yolo8vs\requirements.txt
 ```

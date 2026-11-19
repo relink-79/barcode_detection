@@ -9,7 +9,7 @@
 프로젝트 루트에서 실행합니다. 기존 웹캠 실행 환경이 있다면 바로 실행할 수 있습니다.
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r .\video_detection\requirements.txt
 .\.venv\Scripts\python.exe .\video_detection\main.py
 ```

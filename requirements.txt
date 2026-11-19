@@ -1,0 +1,3 @@
+# Default webcam and video scanner dependencies.
+# Grounding DINO and YOLO + LENet have separate requirements.
+-r video_detection/requirements.txt
