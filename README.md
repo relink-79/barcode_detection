@@ -8,6 +8,8 @@
 | [video_detection](video_detection/README.md) | 저장된 영상에서 YOLOv8s 검출 + ZXing 디코딩 | 미리보기, 영상별 고유 바코드 CSV |
 | [yolo_lenet](yolo_lenet/README.md) | BarBeR YOLO 검출 → 원본 디코딩 → 실패 영역 LENet 복원 → 재디코딩 | 비교 영상, 프레임별 JSONL, CSV, 집계 JSON |
 | [grounding_dino](grounding_dino/README.md) | 텍스트 프롬프트로 바코드 후보 영역 검출, CPU/CUDA 프로파일링 | 검출 영상, 위치·처리 시간 JSON, 프로파일 trace |
+| [barcode-reader](barcode-reader/README.md) | Jetson + USB 카메라로 책장 바코드를 읽고 책장별로 정리, 도서 목록(xlsx)과 대조 | 인식 값, 책장별 목록, 카탈로그 대조 결과 |
+| bench | Jetson 벤치마크·실험(E0~E9): 검출·해독 지연, 책장 슬롯 배정, 실행 스크립트 | 실험 계획(`bench/plans`), 보고서·그림·런별 요약(`bench/results`) |
 
 YOLOv8s와 YOLO + LENet은 서로 다른 모델과 클래스 구성을 사용합니다. Grounding DINO는 위치를 찾으며 바코드 값을 읽지는 않습니다. 디코딩 응답은 실물 정답값과 대조하기 전까지 인식 후보입니다.
 
@@ -53,7 +55,9 @@ barcode_detection/
 ├── yolo8vs/                    # 웹캠 스캐너
 ├── video_detection/            # 영상 스캐너 + CSV
 ├── yolo_lenet/                 # 영상 검출 + 복원 실험
-└── grounding_dino/             # 프롬프트 기반 검출·프로파일링
+├── grounding_dino/             # 프롬프트 기반 검출·프로파일링
+├── barcode-reader/             # Jetson 책장 스캐너 + 카탈로그 대조
+└── bench/                      # Jetson 벤치마크·실험 스크립트와 결과 (E0~E9)
 ```
 
 가상환경, 모델 가중치, 다운로드한 외부 소스, 새 촬영 영상, 생성 결과, `.env`는 `.gitignore`에서 제외합니다. 기존에 추적 중이던 `image/`·`video/` 샘플은 유지합니다. 상위 작업 폴더의 대용량 영상과 실험 출력은 이 저장소에 포함하지 않습니다.
