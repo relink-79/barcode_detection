@@ -1,0 +1,103 @@
+{
+  "video": "C:\\Users\\조상제\\Desktop\\Barcode\\20261107.mp4",
+  "fresh_yolo_on_every_frame": true,
+  "cached_detections_used": false,
+  "source_frames": 4139,
+  "start_frame": 4109,
+  "frames_processed": 2,
+  "fps": 30.00648122595216,
+  "source_duration_s": 137.93686666666667,
+  "model": "C:\\Users\\조상제\\Desktop\\Barcode\\BarBeR_Models\\Saved Models\\yolom_640_0.pt",
+  "model_sha256": "59264547a8c6cc1f64329f301e4a5c55a4b0eb965e9e18344416441d60bd2804",
+  "lenet_weights_sha256": "e3e7cb1512ecf84e3b597832bc71c3181db1642a42595eb0cb304c736bc192d5",
+  "configuration": {
+    "imgsz": 1280,
+    "confidence": 0.25,
+    "iou": 0.7,
+    "rect": false,
+    "margin": 20,
+    "precision": "FP32",
+    "device": "cuda",
+    "frame_stride": 1,
+    "restoration": "Original decode first; LENet on failed linear crops; horizontal fallback if native restoration remains unreadable.",
+    "decoder": "Seven matching ZXing linear-barcode variants, including 4x CLAHE; only valid responses.",
+    "comparison_display": "Original vs restored full frame and up to four crop triplets; gallery cycles when more than four regions are detected.",
+    "audio": "Source audio copied when present and compatible with MP4."
+  },
+  "counts": {
+    "frames_processed": 2,
+    "frames_with_detections": 2,
+    "detections_1D": 16,
+    "detections_2D": 0,
+    "original_decoder_calls": 112,
+    "original_decoded_observations": 0,
+    "restored_crops": 16,
+    "lenet_forward_calls": 31,
+    "lenet_decoder_calls": 217,
+    "lenet_decoded_observations": 1,
+    "frames_with_original_decode": 0,
+    "frames_with_lenet_decode": 1
+  },
+  "decoder_candidates": [
+    {
+      "format": "Code 128",
+      "text": "0230746",
+      "first_frame": 4109,
+      "first_time_s": 136.93708266086819,
+      "frame_indices": [
+        4109
+      ],
+      "short_unconfirmed": false,
+      "stages": [
+        "LENet native"
+      ],
+      "last_frame": 4109,
+      "distinct_frame_count": 1,
+      "ground_truth_verified": false
+    }
+  ],
+  "timing": {
+    "wall_s": 1.171133900003042,
+    "pipeline_fps": 1.7077466547546825,
+    "mean_yolo_ms": 50.88874999637483,
+    "median_pipeline_frame_ms": 536.896550001984
+  },
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.14.1+cu132",
+    "opencv": "5.0.0",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "outputs": {
+    "restored": "C:\\Users\\조상제\\Desktop\\Barcode\\barcode_detection_publish\\yolo_lenet\\outputs\\validation_cuda_20261119\\20261107_yolo_lenet.mp4",
+    "comparison": "C:\\Users\\조상제\\Desktop\\Barcode\\barcode_detection_publish\\yolo_lenet\\outputs\\validation_cuda_20261119\\20261107_original_vs_lenet.mp4"
+  },
+  "output_verification": {
+    "restored": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames_reported": 2,
+      "frames_decoded": 2,
+      "fps": 30.00648122305951,
+      "passed": true
+    },
+    "comparison": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames_reported": 2,
+      "frames_decoded": 2,
+      "fps": 30.00648122305951,
+      "passed": true
+    }
+  },
+  "limits": [
+    "Desktop processing, not measured on Jetson.",
+    "Detection observations include repetitions and possibly false detections.",
+    "Decoder payloads are candidates without supplied ground-truth labels. Short ITF responses are marked unconfirmed.",
+    "Only barcode crops are restored; source background is retained at native video resolution."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "model": "engines/yolon_480_2.engine",
+ "imgsz": 480,
+ "fps": 30.0,
+ "frames_total": 4337,
+ "processed": 1183,
+ "dropped": 3154,
+ "drop_pct": 72.7,
+ "eff_fps": 8.2,
+ "total_ms": 63.29663400538266,
+ "yolo_ms": 13.5668910224922,
+ "zxing_ms": 47.88657702738419,
+ "ocr_ms": 0.0,
+ "total_p95": 640.5069020111114,
+ "zxing_p95": 82.16725802049041,
+ "ocr_p95": 545.6002799910493,
+ "over_budget_pct": 100.0,
+ "lag_med": 83.38188799098134,
+ "read_ms_med": 16.72267698450014,
+ "regions": 234,
+ "decoded_regions": 120,
+ "decode_rate_pct": 51.3,
+ "unique_zxing": 113,
+ "unique_ocr": 0,
+ "ocr_calls": 114,
+ "tj_start": 48.312,
+ "tj_max": 50.031,
+ "power_mean_mw": 5946,
+ "power_max_mw": 6796,
+ "cpu_mhz_mean": 1115,
+ "gpu_util_mean": 6.6,
+ "gpu_cap": [
+  918.0,
+  918.0
+ ],
+ "cpu_cap": [
+  1344.0,
+  1344.0
+ ],
+ "oc_events": 0,
+ "fan_pwm_max": 67
+}

@@ -1,0 +1,203 @@
+{
+ "A": {
+  "frames": 105,
+  "crops_per_frame": 4.723809523809524,
+  "zero_crop_frames_pct": 38.095238095238095,
+  "yolo_wall": {
+   "mean": 117.42692327991661,
+   "p50": 120.16305502038449,
+   "p95": 137.81976017635316
+  },
+  "yolo_pre": 4.636436370423152,
+  "yolo_inf": 108.37436582826611,
+  "yolo_post": 3.2260032758737602,
+  "gpu_span_event": 117.38187873477028,
+  "decode": {
+   "mean": 146.41606065311603,
+   "p50": 107.02584404498339,
+   "p95": 394.9114828137681
+  },
+  "mjpeg": 23.964725093295176,
+  "frame_total_mean": 263.84298393303266,
+  "yolo_share_pct": 44.50636569124057,
+  "decode_share_pct": 55.49363430875943,
+  "decode_check_mismatch": 0,
+  "variants": {
+   "color": {
+    "zx_ms_per_crop": 0.7377155701385322,
+    "prep_ms_per_crop": 0.002839428490262949,
+    "codes": 132,
+    "only_this": 0,
+    "first_hit": 131
+   },
+   "gray": {
+    "zx_ms_per_crop": 0.6773715375928219,
+    "prep_ms_per_crop": 0.0020617846388347404,
+    "codes": 132,
+    "only_this": 0,
+    "first_hit": 0
+   },
+   "gray_4x": {
+    "zx_ms_per_crop": 4.571153356540642,
+    "prep_ms_per_crop": 0.0016262800524194157,
+    "codes": 268,
+    "only_this": 0,
+    "first_hit": 136
+   },
+   "gray_4x_global": {
+    "zx_ms_per_crop": 4.525671234794841,
+    "prep_ms_per_crop": 0.0020737040280280465,
+    "codes": 268,
+    "only_this": 0,
+    "first_hit": 0
+   },
+   "clahe_4x": {
+    "zx_ms_per_crop": 4.973445955070412,
+    "prep_ms_per_crop": 2.477416687249346,
+    "codes": 299,
+    "only_this": 27,
+    "first_hit": 34
+   },
+   "otsu_4x": {
+    "zx_ms_per_crop": 4.850712839751047,
+    "prep_ms_per_crop": 0.36111104074410183,
+    "codes": 250,
+    "only_this": 2,
+    "first_hit": 1
+   },
+   "unsharp_4x": {
+    "zx_ms_per_crop": 4.586696287641351,
+    "prep_ms_per_crop": 2.2223658044589216,
+    "codes": 271,
+    "only_this": 1,
+    "first_hit": 1
+   }
+  },
+  "decode_base_ms_per_crop": 0.9759529876356612,
+  "crops_measured": 499,
+  "crops_with_code_pct": 60.72144288577155
+ },
+ "B": {
+  "frames": 20,
+  "gpu_busy_ms_per_frame": 0.0,
+  "cpu_sync_wait_ms_per_frame": 0.0,
+  "top_kernels": [],
+  "top_cpu": [
+   {
+    "name": "aten::cudnn_convolution",
+    "ms_per_frame": 12.048871149999979,
+    "calls_per_frame": 84.0
+   },
+   {
+    "name": "aten::add_",
+    "ms_per_frame": 4.314078499999837,
+    "calls_per_frame": 83.0
+   },
+   {
+    "name": "aten::silu_",
+    "ms_per_frame": 3.631859049999862,
+    "calls_per_frame": 77.0
+   },
+   {
+    "name": "aten::_convolution",
+    "ms_per_frame": 2.7318904499997823,
+    "calls_per_frame": 84.0
+   },
+   {
+    "name": "aten::cat",
+    "ms_per_frame": 1.1261500499999466,
+    "calls_per_frame": 17.4
+   },
+   {
+    "name": "aten::copy_",
+    "ms_per_frame": 0.9048026000000282,
+    "calls_per_frame": 17.6
+   },
+   {
+    "name": "aten::add",
+    "ms_per_frame": 0.8377017499999388,
+    "calls_per_frame": 15.4
+   },
+   {
+    "name": "aten::conv2d",
+    "ms_per_frame": 0.5109195000003554,
+    "calls_per_frame": 84.0
+   },
+   {
+    "name": "aten::view",
+    "ms_per_frame": 0.5050446999998973,
+    "calls_per_frame": 94.35
+   },
+   {
+    "name": "aten::convolution",
+    "ms_per_frame": 0.4900501999998954,
+    "calls_per_frame": 84.0
+   }
+  ]
+ },
+ "C": {
+  "YOLO만 연속": {
+   "gpu_util_mean": 85.03092783505154,
+   "gpu_util_lt50_pct": 4.123711340206185,
+   "cpu_core_mean": [
+    26,
+    15,
+    7,
+    7,
+    9,
+    8
+   ],
+   "cpu_busiest": 25.577319587628867,
+   "cpu_total_mean": 11.927835051546394,
+   "gpu_mhz_mean": 918.0,
+   "gpu_mhz_min": 918.0,
+   "emc_mhz_mean": 3199.0,
+   "emc_mhz_max": 3199.0,
+   "power_w_mean": 18.32934367346939,
+   "power_w_max": 18.591552,
+   "per_s": 9.828449198721595
+  },
+  "해독만 연속(크롭 80개 반복)": {
+   "gpu_util_mean": 0.0,
+   "gpu_util_lt50_pct": 100.0,
+   "cpu_core_mean": [
+    68,
+    6,
+    5,
+    7,
+    37,
+    1
+   ],
+   "cpu_busiest": 67.51546391752578,
+   "cpu_total_mean": 20.53951890034364,
+   "gpu_mhz_mean": 306.0,
+   "gpu_mhz_min": 306.0,
+   "emc_mhz_mean": 2165.6326530612246,
+   "emc_mhz_max": 3199.0,
+   "power_w_mean": 5.49673306122449,
+   "power_w_max": 10.762752,
+   "per_s": 31.115406246066218
+  },
+  "전체 직렬 파이프라인": {
+   "gpu_util_mean": 41.38775510204081,
+   "gpu_util_lt50_pct": 57.14285714285714,
+   "cpu_core_mean": [
+    38,
+    15,
+    6,
+    7,
+    25,
+    1
+   ],
+   "cpu_busiest": 37.92857142857143,
+   "cpu_total_mean": 15.314625850340136,
+   "gpu_mhz_mean": 751.6060606060606,
+   "gpu_mhz_min": 306.0,
+   "emc_mhz_mean": 2520.6363636363635,
+   "emc_mhz_max": 3199.0,
+   "power_w_mean": 11.098268767676766,
+   "power_w_max": 18.42688,
+   "per_s": 4.346583910151398
+  }
+ }
+}

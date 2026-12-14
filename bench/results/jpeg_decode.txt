@@ -1,0 +1,22 @@
+시험 JPEG 30장, 1920x1080, 평균 219KB (q90 재인코딩)
+[영상 프레임을 q90으로 재인코딩한 JPEG]
+  CPU  cv2.imdecode (BGR)                        벽시계  17.98ms  CPU시간  17.84ms  (   56장/초)
+  CPU  cv2.imdecode (그레이만)                       벽시계   8.71ms  CPU시간   8.65ms  (  115장/초)
+  CPU  torchvision decode_jpeg                   벽시계  14.38ms  CPU시간  14.27ms  (   70장/초)
+  GPU  torchvision nvJPEG (GPU에 둔 채)             벽시계   9.79ms  CPU시간   7.74ms  (  102장/초)
+  GPU  nvJPEG + CPU로 다시 가져오기(.cpu())             벽시계  11.40ms  CPU시간   9.15ms  (   88장/초)
+  GPU  nvJPEG 배치 8장 (장당 환산)                      벽시계   7.81ms  CPU시간   7.51ms  (  128장/초)
+  (GPU와 CPU 결과 평균 절대 차이 0.16 / 255)
+[GStreamer 파이프라인 (multifilesrc → 디코더 → fakesink)]
+  CPU  jpegdec                                   벽시계   9.99ms  CPU시간   9.92ms  (  100장/초)
+  HW   nvjpegdec                                 벽시계   6.64ms  CPU시간   3.57ms  (  151장/초)
+[실제 카메라 MJPEG 프레임]
+  받은 프레임 40장, 평균 176KB, 허프만 테이블(DHT) 포함 40/40장
+[카메라 원본 MJPEG]
+  CPU  cv2.imdecode (BGR)                        벽시계  20.01ms  CPU시간  19.87ms  (   50장/초)
+  CPU  cv2.imdecode (그레이만)                       벽시계   9.13ms  CPU시간   9.07ms  (  110장/초)
+  CPU  torchvision decode_jpeg                   벽시계  16.27ms  CPU시간  16.13ms  (   61장/초)
+  GPU  torchvision nvJPEG (GPU에 둔 채)             벽시계  10.13ms  CPU시간   7.73ms  (   99장/초)
+  GPU  nvJPEG + CPU로 다시 가져오기(.cpu())             벽시계  11.74ms  CPU시간   9.10ms  (   85장/초)
+  GPU  nvJPEG 배치 8장 (장당 환산)                      벽시계   7.80ms  CPU시간   7.45ms  (  128장/초)
+  (GPU와 CPU 결과 평균 절대 차이 0.10 / 255)

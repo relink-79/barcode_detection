@@ -1,0 +1,42 @@
+{
+ "model": "/home/jetson/cho/barcode-reader/models/barcode-yolov8s.pt",
+ "imgsz": 960,
+ "fps": 30.0,
+ "frames_total": 4337,
+ "processed": 1028,
+ "dropped": 3309,
+ "drop_pct": 76.3,
+ "eff_fps": 7.1,
+ "total_ms": 88.19431901792996,
+ "yolo_ms": 31.973623001249507,
+ "zxing_ms": 53.166736994171515,
+ "ocr_ms": 0.0,
+ "total_p95": 604.3527899892069,
+ "zxing_p95": 83.53341004112735,
+ "ocr_p95": 466.6923739714548,
+ "over_budget_pct": 100.0,
+ "lag_med": 105.8411205012817,
+ "read_ms_med": 16.422283020801842,
+ "regions": 144,
+ "decoded_regions": 68,
+ "decode_rate_pct": 47.2,
+ "unique_zxing": 127,
+ "unique_ocr": 2,
+ "ocr_calls": 78,
+ "tj_start": 50.25,
+ "tj_max": 52.187,
+ "power_mean_mw": 7259,
+ "power_max_mw": 8794,
+ "cpu_mhz_mean": 1107,
+ "gpu_util_mean": 17.2,
+ "gpu_cap": [
+  918.0,
+  918.0
+ ],
+ "cpu_cap": [
+  1344.0,
+  1344.0
+ ],
+ "oc_events": 0,
+ "fan_pwm_max": 85
+}

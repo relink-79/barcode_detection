@@ -1,0 +1,14 @@
+{
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "Orin",
+  "model_device": "cuda:0",
+  "dtype": "torch.float16",
+  "four_corner_test": "PASS",
+  "gpu_seconds": [
+    3.7696425589965656,
+    0.09797672496642917,
+    0.09473015309777111,
+    0.0903766939882189
+  ]
+}

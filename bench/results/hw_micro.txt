@@ -1,0 +1,17 @@
+OpenCV 5.1.0
+   CPU_BASELINE: (빌드 정보에 없음)
+   CPU_DISPATCH: (빌드 정보에 없음)
+   NEON_DOTPROD (4 files):    + NEON_DOTPROD
+   Parallel framework:            pthreads
+   CUDA: (빌드 정보에 없음)
+   cv2.cuda 장치 수: 0
+
+연산                                     CPU 스칼라     CPU 최적화      CUDA   (ms, 1스레드)
+BGR→gray (1080p)                          1.87        1.87      2.67
+resize 1080p→960 (AREA)                   0.17        0.16      0.80
+Sobel x+y (960)                           0.77        0.77      0.92
+threshold Otsu (960)                      0.56        0.56      0.61
+closing 25x5 (960)                        0.96        0.96      4.61
+bicubic ×2 (1080p)                       30.72       30.74     26.33
+업로드 1080p BGR (호스트→GPU)                      -           -      1.32
+결과 마스크 960x540 (GPU→호스트)                     -           -      0.57

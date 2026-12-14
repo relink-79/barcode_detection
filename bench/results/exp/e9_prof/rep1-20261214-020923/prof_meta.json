@@ -1,0 +1,15 @@
+{
+ "max_rois": 40,
+ "process_cpu_s": 571.471393856,
+ "run_s": 144.6121304279659,
+ "mean_cores": 3.951752817448886,
+ "nd_spec": "grid=2x1;ov=15;fmt=code128;roi=sobel;ck=15x3;hybrid=1;rpre=up2;skipcov=1;rm=10",
+ "workers": 3,
+ "note": "process_cpu_s = time.process_time() 차이(전 스레드 합, 센서·입력·이동량 스레드 포함). 시각 열은 입력 스레드 시작 T0 기준 ms",
+ "frames_max_rois": 1093,
+ "n_prof_jobs": 4337,
+ "cv2_num_threads": 6,
+ "cv2_use_optimized": true,
+ "zxing_cpp_version": "3.1.1",
+ "opencv_version": "5.1.0"
+}

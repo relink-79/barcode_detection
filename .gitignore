@@ -46,3 +46,22 @@ yolo8vs/.git.backup/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Jetson bench environment (venv dirs and caches not covered above)
+/jetson/
+venv-*/
+bench/inductor-cache/
+
+# TensorRT / ExecuTorch engines and local footage
+*.engine
+*.trt
+*.pte
+bench/engines/
+bench/preview/
+barcode-reader/video/
+
+# Run artifacts
+*.pid
+*.err
+*.out
+*.jsonl

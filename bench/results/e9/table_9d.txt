@@ -1,0 +1,98 @@
+# E9 9d 결과표 (exp/e9_table.py)
+회차 3개. 폴더(시각순):
+  회차 1: e9_off rep1-20261214-015503 / e9_prof rep1-20261214-015730
+  회차 2: e9_off rep1-20261214-020328 / e9_prof rep1-20261214-020100
+  회차 3: e9_off rep1-20261214-020656 / e9_prof rep1-20261214-020923
+  기준 비교 대상 e8_mot: rep1-20261213-162851, rep1-20261213-163714, rep1-20261213-164042
+
+## 오염 판정 (계획서 단계 4: 측정 중 단계 0 깨짐 / oc_events > 0 / tj_max > 60 °C / e9_off P95 가 85~121 ms 밖)
+측정 중 단계 0 은 큐 로그(results/run_queue_e9.log)에서 회차 시작 전 3번 연속 보드 비움, 가용 메모리 4,368/4,396/4,402 MB(기준 3,800), RustDesk 0건, VS Code 없음으로 확인했고, 회차 종료 직후 재확인 경고("주의")는 없었다.
+  e9_off 회차 1: oc_events 0, tj_max 50.9 °C, P95 94.5 ms, tj_before 47.4 → 정상
+  e9_off 회차 2: oc_events 0, tj_max 51.7 °C, P95 94.5 ms, tj_before 50.3 → 정상
+  e9_off 회차 3: oc_events 0, tj_max 51.5 °C, P95 94.5 ms, tj_before 49.0 → 정상
+  e9_prof 회차 1: oc_events 0, tj_max 51.6 °C, P95 95.4 ms, tj_before 50.3 → 정상
+  e9_prof 회차 2: oc_events 0, tj_max 51.2 °C, P95 95.8 ms, tj_before 49.1 → 정상
+  e9_prof 회차 3: oc_events 0, tj_max 51.9 °C, P95 96.8 ms, tj_before 50.7 → 정상
+  → 오염 회차 없음
+
+## V1 e9_off 회귀: 각 회 284/301, 코드 집합 = E8 e8_mot 코드 집합
+  (E8 e8_mot 3회의 코드 집합끼리 같다)
+  회차 1: e9_off 284/301, e8_mot 3회와 코드 집합 같음 [True, True, True]
+  회차 2: e9_off 284/301, e8_mot 3회와 코드 집합 같음 [True, True, True]
+  회차 3: e9_off 284/301, e8_mot 3회와 코드 집합 같음 [True, True, True]
+  → 충족
+
+## V2 계측이 결과를 바꾸지 않음: e9_prof 각 회 코드 집합 = 같은 회차 e9_off
+  회차 1: e9_prof 284/301 (전체 312개), e9_off 284/301 (전체 312개), 코드 집합 같음 True
+  회차 2: e9_prof 284/301 (전체 312개), e9_off 284/301 (전체 312개), 코드 집합 같음 True
+  회차 3: e9_prof 284/301 (전체 312개), e9_off 284/301 (전체 312개), 코드 집합 같음 True
+  → 충족
+
+## V3 계측 비용: 3회 평균 P95 e9_prof − e9_off ≤ 5 ms, 3회 평균 전력 차 ≤ 0.15 W, e9_prof 각 회 30 fps · drop_pct 0%
+  3회 평균 P95: e9_off 94.523, 94.529, 94.466 평균 94.506 / e9_prof 95.440, 95.765, 96.820 평균 96.008 → 차이 +1.502 ms → 충족
+  3회 평균 전력: e9_off 7.319, 7.338, 7.329 평균 7.329 / e9_prof 7.346, 7.348, 7.364 평균 7.353 → 차이 +0.024 W → 충족
+  e9_prof 회차 1: proc_fps 29.99, input_fps 30.01, drop_pct 0.0, 처리 4337/4337, job_drop 0 → 충족
+  e9_prof 회차 2: proc_fps 29.99, input_fps 30.01, drop_pct 0.0, 처리 4337/4337, job_drop 0 → 충족
+  e9_prof 회차 3: proc_fps 29.99, input_fps 30.01, drop_pct 0.0, 처리 4337/4337, job_drop 0 → 충족
+  → 충족
+  (참고, 기준 아님) 같은 회차 쌍별 차이: r1 P95 +0.92 ms, 전력 +0.027 W, r2 P95 +1.24 ms, 전력 +0.010 W, r3 P95 +2.35 ms, 전력 +0.035 W
+
+## V4 분해가 빠짐없음: e9_prof 각 회, 단계 합 / dec 의 프레임 평균 ≥ 0.95 (단계 합 = gray+tile+roi_find+skipcov+roi_dec, dec = 워커가 decoder() 를 부른 벽시계 시간)
+  회차 1: 프레임 4337개, 평균 0.9989, 최솟값 0.9809, 5% 분위 0.9984 → 충족  (MAX_ROIS 초과 후보 프레임 1093개, 평균 사용 코어 3.96)
+  회차 2: 프레임 4337개, 평균 0.9989, 최솟값 0.9768, 5% 분위 0.9984 → 충족  (MAX_ROIS 초과 후보 프레임 1093개, 평균 사용 코어 3.96)
+  회차 3: 프레임 4337개, 평균 0.9989, 최솟값 0.9807, 5% 분위 0.9984 → 충족  (MAX_ROIS 초과 후보 프레임 1093개, 평균 사용 코어 3.95)
+  → 충족
+
+## 타당성 요약
+  V1 충족 / V2 충족 / V3 충족 / V4 충족
+  (V1·V2·V4 중 하나라도 미충족이면 분석하지 않고 보고, V3 미충족이면 분해 결과에 "계측이 지연을 바꿈" 표시를 달아 비율 위주로만 보고 — 계획서 단계 4)
+
+## 참고(기준 아님): 지연 구성과 큐 밀림 (frames.csv, 회차별)
+  tail = lag ≥ 그 회차 P95 인 프레임. qroll = qwait 의 1초(30프레임) 이동평균 최댓값. 계획 세션 요청: P95 가 범위 안인데 큐가 크게 밀린 회차가 있는지.
+  | 설정 | 회차 | P95 | lag 평균 | wait | qwait 평균 | dec 평균 | tail qwait | tail dec | qwait 최대 | qroll 최대 | job_drop | tail qwait 가 e9_off 3회 중앙값의 3배 이상 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | e9_off | 1 | 94.5 | 74.1 | 7.48 | 0.48 | 66.1 | 2.98 | 92.3 | 54.4 | 14.7 | 0 | 아니오 |
+  | e9_off | 2 | 94.5 | 74.2 | 7.49 | 0.47 | 66.2 | 2.62 | 91.5 | 54.9 | 13.9 | 0 | 아니오 |
+  | e9_off | 3 | 94.5 | 74.2 | 7.52 | 0.47 | 66.2 | 2.51 | 92.1 | 33.8 | 11.3 | 0 | 아니오 |
+  | e9_prof | 1 | 95.4 | 75.1 | 7.54 | 0.47 | 67.1 | 2.79 | 92.6 | 45.3 | 13.2 | 0 | 아니오 |
+  | e9_prof | 2 | 95.8 | 75.3 | 7.49 | 0.51 | 67.3 | 3.11 | 93.6 | 52.0 | 17.3 | 0 | 아니오 |
+  | e9_prof | 3 | 96.8 | 75.5 | 7.51 | 0.63 | 67.3 | 5.19 | 94.4 | 67.9 | 28.4 | 0 | 아니오 |
+  (e9_off 3회 꼬리 qwait 중앙값 2.62 ms. e7_mot-1 의 사건은 꼬리 qwait 54.3 ms, qroll 106.7 ms, job_drop 20 이었다 — level1.md)
+
+## 6회 측정 구간의 journalctl 조회 (조회 한 번, 계획 세션 승인: 6회가 모두 끝난 뒤)
+  조회 범위 12-14 01:55:04 ~ 02:11:49, 전체 80줄. 시각은 각 회차의 tegrastats 첫 줄(초 단위, 어긋남 약 1초)부터의 초.
+  e9_off-1 (01:55:04~01:57:28, 144초): 측정 프로세스 자신의 systemd scope 줄 2개 제외 3줄 → tracker-miner-fs-3 2, tailscaled 1
+      +5s tracker-miner-fs-3 | (tracker-extract-3:3104740): GLib-GIO-WARNING **: 01:55:09.575: Error creating IO channel for /proc/self/mount
+      +67s tailscaled | netcheck: DetectCaptivePortal(found=false)
+      +145s tracker-miner-fs-3 | (tracker-extract-3:3105793): GLib-GIO-WARNING **: 01:57:29.948: Error creating IO channel for /proc/self/mount
+  e9_prof-1 (01:57:31~01:59:55, 144초): 측정 프로세스 자신의 systemd scope 줄 0개 제외 2줄 → tracker-miner-fs-3 2
+      +58s tracker-miner-fs-3 | (tracker-extract-3:3106264): GLib-GIO-WARNING **: 01:58:29.901: Error creating IO channel for /proc/self/mount
+      +116s tracker-miner-fs-3 | (tracker-extract-3:3106704): GLib-GIO-WARNING **: 01:59:27.386: Error creating IO channel for /proc/self/mount
+  e9_prof-2 (02:01:00~02:03:25, 145초): 측정 프로세스 자신의 systemd scope 줄 0개 제외 3줄 → tracker-miner-fs-3 2, tailscaled 1
+      +10s tracker-miner-fs-3 | (tracker-extract-3:3107592): GLib-GIO-WARNING **: 02:01:10.356: Error creating IO channel for /proc/self/mount
+      +22s tailscaled | netcheck: DetectCaptivePortal(found=false)
+      +70s tracker-miner-fs-3 | (tracker-extract-3:3108042): GLib-GIO-WARNING **: 02:02:10.512: Error creating IO channel for /proc/self/mount
+  e9_off-2 (02:03:29~02:05:53, 144초): 측정 프로세스 자신의 systemd scope 줄 1개 제외 2줄 → tracker-miner-fs-3 2
+      +1s tracker-miner-fs-3 | (tracker-extract-3:3108679): GLib-GIO-WARNING **: 02:03:30.973: Error creating IO channel for /proc/self/mount
+      +61s tracker-miner-fs-3 | (tracker-extract-3:3109148): GLib-GIO-WARNING **: 02:04:30.910: Error creating IO channel for /proc/self/mount
+  e9_off-3 (02:06:57~02:09:21, 144초): 측정 프로세스 자신의 systemd scope 줄 2개 제외 2줄 → tracker-miner-fs-3 2
+      +14s tracker-miner-fs-3 | (tracker-extract-3:3110424): GLib-GIO-WARNING **: 02:07:11.340: Error creating IO channel for /proc/self/mount
+      +74s tracker-miner-fs-3 | (tracker-extract-3:3110868): GLib-GIO-WARNING **: 02:08:11.502: Error creating IO channel for /proc/self/mount
+  e9_prof-3 (02:09:24~02:11:48, 144초): 측정 프로세스 자신의 systemd scope 줄 0개 제외 48줄 → wpa_supplicant 28, nm-set-sae-pwe 8, systemd 5, tracker-miner-fs-3 2, dbus-daemon 2, NetworkManager 1, nm-dispatcher 1, tailscaled 1
+      +7s tracker-miner-fs-3 | (tracker-extract-3:3111528): GLib-GIO-WARNING **: 02:09:31.953: Error creating IO channel for /proc/self/mount
+      +63s NetworkManager | <info>  [1797181827.2563] dhcp4 (wlP1p1s0): state changed new lease, address=223.194.135.153
+      +63s dbus-daemon | [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-di
+      +63s systemd | Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+      +63s dbus-daemon | [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+      +63s systemd | Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+      +63s nm-set-sae-pwe | DEBUG: Received event - Interface: wlP1p1s0, Action: dhcp4-change
+      +63s nm-set-sae-pwe | WiFi wlP1p1s0 dhcp4-change, setting SaePwe
+      +63s nm-set-sae-pwe | SaePwe background monitor started (PID 3111935, lifetime 300s)
+      +63s nm-set-sae-pwe | wpa_supplicant DBus available (attempt 1/5)
+      +63s wpa_supplicant | dbus: fill_dict_with_properties dbus_interface=fi.w1.wpa_supplicant1.Interface.Mesh dbus_property=MeshPeers ge
+      +65s wpa_supplicant | dbus: fill_dict_with_properties dbus_interface=fi.w1.wpa_supplicant1.Interface.Mesh dbus_property=MeshPeers ge
+      +65s nm-set-sae-pwe | Found interface path on attempt 1: /fi/w1/wpa_supplicant1/Interfaces/0
+      +65s nm-set-sae-pwe | Setting SaePwe=2 on /fi/w1/wpa_supplicant1/Interfaces/0
+      +65s nm-dispatcher | ()
+  회차 밖(회차 사이 대기 중) 줄: 15개 (보고하지 않음)
+

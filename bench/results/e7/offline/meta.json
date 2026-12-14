@@ -1,0 +1,8 @@
+{
+ "spec": "grid=2x1;ov=15;fmt=code128;roi=sobel;ck=15x3;hybrid=1;rpre=up2;skipcov=1;rm=10",
+ "frames": 4337,
+ "observations": 7984,
+ "codes": 312,
+ "seconds": 301.9,
+ "video": "/home/jetson/cho/barcode-reader/video/camera-20261126-204150-617198.avi"
+}

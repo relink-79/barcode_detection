@@ -1,0 +1,1582 @@
+[
+{
+"format": "Code 128",
+"text": "0201206",
+"first_frame": 545,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0371456",
+"first_frame": 548,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0655058",
+"first_frame": 554,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0757316",
+"first_frame": 557,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0219592",
+"first_frame": 564,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0219593",
+"first_frame": 567,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0212213",
+"first_frame": 570,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-1-f",
+"first_frame": 573,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0161827",
+"first_frame": 573,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0763535",
+"first_frame": 587,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0615431",
+"first_frame": 590,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0637478",
+"first_frame": 593,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0396030",
+"first_frame": 610,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0697854",
+"first_frame": 613,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0603707",
+"first_frame": 627,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0685969",
+"first_frame": 640,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230750",
+"first_frame": 646,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230751",
+"first_frame": 649,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0132141",
+"first_frame": 673,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0132146",
+"first_frame": 682,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230746",
+"first_frame": 685,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230754",
+"first_frame": 691,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230752",
+"first_frame": 694,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230745",
+"first_frame": 697,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230753",
+"first_frame": 700,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0136196",
+"first_frame": 716,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154574",
+"first_frame": 719,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154576",
+"first_frame": 731,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154575",
+"first_frame": 734,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0230747",
+"first_frame": 734,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154578",
+"first_frame": 740,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154579",
+"first_frame": 740,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154577",
+"first_frame": 740,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154267",
+"first_frame": 749,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0154496",
+"first_frame": 760,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0630666",
+"first_frame": 763,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-2-f",
+"first_frame": 774,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0086290",
+"first_frame": 838,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0084888",
+"first_frame": 854,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0090924",
+"first_frame": 860,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0091124",
+"first_frame": 897,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0173860",
+"first_frame": 977,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-3-f",
+"first_frame": 1001,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0373076",
+"first_frame": 1001,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0684495",
+"first_frame": 1046,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0809192",
+"first_frame": 1049,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0680031",
+"first_frame": 1049,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0680030",
+"first_frame": 1049,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0675279",
+"first_frame": 1061,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0787098",
+"first_frame": 1071,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0625807",
+"first_frame": 1074,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0754471",
+"first_frame": 1078,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0628768",
+"first_frame": 1090,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0264264",
+"first_frame": 1090,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0668002",
+"first_frame": 1090,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0190617",
+"first_frame": 1096,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0795630",
+"first_frame": 1096,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0331481",
+"first_frame": 1115,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0249048",
+"first_frame": 1143,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0208913",
+"first_frame": 1150,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0783877",
+"first_frame": 1167,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0718006",
+"first_frame": 1174,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0631122",
+"first_frame": 1174,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0744755",
+"first_frame": 1177,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0357618",
+"first_frame": 1183,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0745647",
+"first_frame": 1186,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0780928",
+"first_frame": 1211,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395751",
+"first_frame": 1220,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0773946",
+"first_frame": 1226,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0309250",
+"first_frame": 1229,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0372674",
+"first_frame": 1229,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0770020",
+"first_frame": 1232,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0727331",
+"first_frame": 1235,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0620430",
+"first_frame": 1238,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-4-f",
+"first_frame": 1238,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0754773",
+"first_frame": 1247,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0641265",
+"first_frame": 1250,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0247102",
+"first_frame": 1254,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0632197",
+"first_frame": 1257,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0662071",
+"first_frame": 1260,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0329873",
+"first_frame": 1260,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0329872",
+"first_frame": 1260,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0329995",
+"first_frame": 1292,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0329996",
+"first_frame": 1292,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0224095",
+"first_frame": 1299,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0243433",
+"first_frame": 1306,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395144",
+"first_frame": 1319,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395192",
+"first_frame": 1326,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395145",
+"first_frame": 1326,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0386617",
+"first_frame": 1339,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0641290",
+"first_frame": 1339,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395351",
+"first_frame": 1399,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395350",
+"first_frame": 1399,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395352",
+"first_frame": 1405,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395353",
+"first_frame": 1411,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395354",
+"first_frame": 1418,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395355",
+"first_frame": 1424,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395086",
+"first_frame": 1430,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395117",
+"first_frame": 1462,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0389882",
+"first_frame": 1462,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0395116",
+"first_frame": 1462,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0606627",
+"first_frame": 1465,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0606628",
+"first_frame": 1468,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0633649",
+"first_frame": 1471,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-5-f",
+"first_frame": 1474,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0643216",
+"first_frame": 1477,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0643217",
+"first_frame": 1483,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0643123",
+"first_frame": 1486,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0643122",
+"first_frame": 1486,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0651261",
+"first_frame": 1492,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-A-6-f",
+"first_frame": 1684,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0810276",
+"first_frame": 1908,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0810281",
+"first_frame": 1911,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0810284",
+"first_frame": 1914,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0810285",
+"first_frame": 1916,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-1-f",
+"first_frame": 3082,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-2-f",
+"first_frame": 3309,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0141488",
+"first_frame": 3312,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0372052",
+"first_frame": 3315,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0142583",
+"first_frame": 3321,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0331708",
+"first_frame": 3346,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0144047",
+"first_frame": 3350,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0302088",
+"first_frame": 3350,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0149272",
+"first_frame": 3369,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0152734",
+"first_frame": 3385,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0045804",
+"first_frame": 3437,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0300684",
+"first_frame": 3461,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-3-f",
+"first_frame": 3500,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0376030",
+"first_frame": 3529,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0377810",
+"first_frame": 3545,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0630442",
+"first_frame": 3545,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0377811",
+"first_frame": 3552,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0605826",
+"first_frame": 3556,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0381150",
+"first_frame": 3563,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0381616",
+"first_frame": 3569,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0601959",
+"first_frame": 3603,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0247470",
+"first_frame": 3662,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-4-f",
+"first_frame": 3718,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0212795",
+"first_frame": 3737,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0212611",
+"first_frame": 3740,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0212610",
+"first_frame": 3753,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0199141",
+"first_frame": 3783,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0199139",
+"first_frame": 3783,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0199140",
+"first_frame": 3787,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0319135",
+"first_frame": 3790,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0321195",
+"first_frame": 3796,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0219944",
+"first_frame": 3800,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0219945",
+"first_frame": 3806,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0302451",
+"first_frame": 3812,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0302450",
+"first_frame": 3819,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0328205",
+"first_frame": 3825,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0228153",
+"first_frame": 3841,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-5-f",
+"first_frame": 3908,
+"stages": [
+"YOLO ROI"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0654662",
+"first_frame": 3937,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0067488",
+"first_frame": 3961,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0241785",
+"first_frame": 3964,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0053519",
+"first_frame": 3971,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0053526",
+"first_frame": 3978,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0152780",
+"first_frame": 4001,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "4F-1-B-6-f",
+"first_frame": 4101,
+"stages": [
+"YOLO ROI",
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0697947",
+"first_frame": 4120,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0145162",
+"first_frame": 4143,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0145161",
+"first_frame": 4146,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0144389",
+"first_frame": 4153,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0158782",
+"first_frame": 4171,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0327868",
+"first_frame": 4171,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0158784",
+"first_frame": 4183,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0338463",
+"first_frame": 4208,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0338462",
+"first_frame": 4211,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0302703",
+"first_frame": 4211,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0178705",
+"first_frame": 4223,
+"stages": [
+"full frame"
+],
+"short_itf": false
+},
+{
+"format": "Code 128",
+"text": "0309612",
+"first_frame": 4239,
+"stages": [
+"full frame"
+],
+"short_itf": false
+}
+]

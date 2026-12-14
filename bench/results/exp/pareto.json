@@ -1,0 +1,13 @@
+{
+ "by_power": [
+  "direct_down",
+  "direct_tile2",
+  "trt_fp16",
+  "imgsz1280"
+ ],
+ "by_energy_per_code": [
+  "direct_tile2",
+  "trt_fp16",
+  "imgsz1280"
+ ]
+}

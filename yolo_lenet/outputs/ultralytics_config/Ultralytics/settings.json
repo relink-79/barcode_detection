@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\\uc870\uc0c1\uc81c\\Desktop\\Barcode\\barcode_detection_publish\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "37b14727f11fdb4457004eb448be89c162acd6cf90dd02997247e0a0a1afab9d",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

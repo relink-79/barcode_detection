@@ -1,0 +1,1 @@
+코드 312개, 관측 7941개 → results/e7/live/rep1-20261213-024402/nd_codes.json, results/e7/live/rep1-20261213-024402/nd_obs.json

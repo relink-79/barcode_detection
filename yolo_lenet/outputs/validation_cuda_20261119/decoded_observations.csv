@@ -1,0 +1,2 @@
+﻿frame_index,timestamp_s,region_id,stage,format,text,short_unconfirmed,crop_xyxy,variants
+4109,136.937083,2,LENet native,Code 128,0230746,False,"[1043, 156, 1116, 347]","[""clahe_4x""]"

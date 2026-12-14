@@ -1,0 +1,47 @@
+{
+ "video": "/home/jetson/cho/barcode-reader/video/camera-20261126-204150-617198.avi",
+ "frames_total": 4337,
+ "frames_requested": 4337,
+ "fps": 30.0,
+ "width": 1920,
+ "height": 1080,
+ "model": "/home/jetson/cho/bench/engines/yolom_960_fp16.engine",
+ "imgsz": 960,
+ "conf": 0.25,
+ "iou": 0.7,
+ "margin": 20,
+ "variants": [
+  "color",
+  "gray",
+  "gray_4x",
+  "gray_4x_global",
+  "clahe_4x",
+  "otsu_4x",
+  "unsharp_4x"
+ ],
+ "started": "2026-12-11T01:02:53",
+ "motion": {
+  "size": [
+   480,
+   270
+  ],
+  "interp": "INTER_AREA",
+  "window": "hanning",
+  "scale_to_full": 4,
+  "convention": "row k = shift of frame k relative to frame k-1"
+ },
+ "versions": {
+  "zxingcpp": "3.1.1",
+  "cv2": "5.1.0",
+  "torch": "2.15.0+cu132"
+ },
+ "note": "per-variant ms measured sequentially, single thread, no frame dropping; prep_ms = gray + 4x resize shared by the 4x variants",
+ "frames_done": 4337,
+ "boxes": 17549,
+ "decode_jobs": 17549,
+ "decode_ms_total": 510685,
+ "detect_ms_mean": 64.0,
+ "decode_ms_per_job": 29.1,
+ "elapsed_s": 881,
+ "finished": "2026-12-11T01:17:34"
+}

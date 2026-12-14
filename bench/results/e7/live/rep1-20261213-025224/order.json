@@ -1,0 +1,135 @@
+{
+ "source": "results/e7/live/rep1-20261213-025224/nd_codes.json",
+ "books_ordered": 284,
+ "pair_agree": 0.998792270531401,
+ "inversions": 5,
+ "candidates_obs": 12,
+ "candidates_cat": 11,
+ "tp": 11,
+ "fp": 1,
+ "fn": 0,
+ "known_in_obs": true,
+ "shelves": [
+  {
+   "shelf": "4F-1-A-1-f",
+   "read": 40,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-A-2-f",
+   "read": 29,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-A-3-f",
+   "read": 42,
+   "inversions": 5,
+   "pair_agree": 0.9941927990708479,
+   "obs": [
+    "0190617",
+    "0331481",
+    "0372674",
+    "0745647",
+    "0773946",
+    "0780937"
+   ],
+   "cat": [
+    "0190617",
+    "0331481",
+    "0745647",
+    "0773946",
+    "0780937"
+   ]
+  },
+  {
+   "shelf": "4F-1-A-4-f",
+   "read": 36,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [
+    "0247102"
+   ],
+   "cat": [
+    "0247102"
+   ]
+  },
+  {
+   "shelf": "4F-1-A-5-f",
+   "read": 6,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-B-1-f",
+   "read": 14,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [
+    "0175650",
+    "0201834"
+   ],
+   "cat": [
+    "0175650",
+    "0201834"
+   ]
+  },
+  {
+   "shelf": "4F-1-B-2-f",
+   "read": 30,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [
+    "0391435"
+   ],
+   "cat": [
+    "0391435"
+   ]
+  },
+  {
+   "shelf": "4F-1-B-3-f",
+   "read": 24,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-B-4-f",
+   "read": 25,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-B-5-f",
+   "read": 17,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [],
+   "cat": []
+  },
+  {
+   "shelf": "4F-1-B-6-f",
+   "read": 21,
+   "inversions": 0,
+   "pair_agree": 1.0,
+   "obs": [
+    "0178705",
+    "0327869"
+   ],
+   "cat": [
+    "0178705",
+    "0327869"
+   ]
+  }
+ ]
+}
