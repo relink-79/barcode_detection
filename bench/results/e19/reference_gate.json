@@ -1,0 +1,245 @@
+{
+ "R_proceed": true,
+ "candidates": {
+  "R": {
+   "books": 289,
+   "center_changes": 0,
+   "fallback_outputs": 212,
+   "first600_new_books": [],
+   "gates": {
+    "first600_clean": true,
+    "fixed_code_texts": true,
+    "fixed_fallback": true,
+    "fixed_first_frames": true,
+    "fixed_locations": true,
+    "fixed_motion": true,
+    "fixed_obs": true,
+    "fixed_selection": true,
+    "list_count": true,
+    "position": true,
+    "reference_counts": true,
+    "safety": true
+   },
+   "location_books": 283,
+   "location_gain_vs_R": 0,
+   "new_books": [
+    "0081421",
+    "0212787",
+    "0390028",
+    "0395348",
+    "0395349"
+   ],
+   "observations": 8171,
+   "proceed": true,
+   "requests": 8608,
+   "safety": {
+    "cap_ok": true,
+    "label_errors": [],
+    "lost": [],
+    "new_books": [
+     "0081421",
+     "0212787",
+     "0390028",
+     "0395348",
+     "0395349"
+    ],
+    "new_location_books": 5,
+    "new_unlisted": [],
+    "pending": [],
+    "tier2": 2,
+    "tier3_sample": 1,
+    "unknown": [],
+    "wrong": []
+   },
+   "unresolved_eye_units": []
+  },
+  "X": {
+   "books": 292,
+   "center_changes": 16,
+   "fallback_outputs": 387,
+   "first600_new_books": [],
+   "gates": {
+    "center_changes_expected": true,
+    "first600_clean": true,
+    "list_count": true,
+    "location_superset_and_gain": true,
+    "position": true,
+    "reference_counts": true,
+    "safety": true
+   },
+   "location_books": 286,
+   "location_gain_vs_R": 3,
+   "new_books": [
+    "0081421",
+    "0125775",
+    "0212787",
+    "0248921",
+    "0250937",
+    "0390028",
+    "0395348",
+    "0395349"
+   ],
+   "observations": 8330,
+   "proceed": true,
+   "requests": 10462,
+   "safety": {
+    "cap_ok": true,
+    "label_errors": [],
+    "lost": [],
+    "new_books": [
+     "0081421",
+     "0125775",
+     "0212787",
+     "0248921",
+     "0250937",
+     "0390028",
+     "0395348",
+     "0395349"
+    ],
+    "new_location_books": 8,
+    "new_unlisted": [],
+    "pending": [],
+    "tier2": 3,
+    "tier3_sample": 2,
+    "unknown": [],
+    "wrong": []
+   },
+   "unresolved_eye_units": []
+  },
+  "Y": {
+   "books": 293,
+   "center_changes": 16,
+   "fallback_outputs": 421,
+   "first600_new_books": [],
+   "gates": {
+    "center_changes_expected": true,
+    "first600_clean": true,
+    "list_count": true,
+    "location_superset_and_gain": true,
+    "position": true,
+    "reference_counts": true,
+    "safety": true
+   },
+   "location_books": 287,
+   "location_gain_vs_R": 4,
+   "new_books": [
+    "0081421",
+    "0125775",
+    "0212787",
+    "0248921",
+    "0250932",
+    "0250937",
+    "0390028",
+    "0395348",
+    "0395349"
+   ],
+   "observations": 8364,
+   "proceed": true,
+   "requests": 10859,
+   "safety": {
+    "cap_ok": true,
+    "label_errors": [],
+    "lost": [],
+    "new_books": [
+     "0081421",
+     "0125775",
+     "0212787",
+     "0248921",
+     "0250932",
+     "0250937",
+     "0390028",
+     "0395348",
+     "0395349"
+    ],
+    "new_location_books": 9,
+    "new_unlisted": [],
+    "pending": [],
+    "tier2": 3,
+    "tier3_sample": 2,
+    "unknown": [],
+    "wrong": []
+   },
+   "unresolved_eye_units": []
+  }
+ },
+ "candidates_proceed": [
+  "X",
+  "Y"
+ ],
+ "generator_sha256": "39b4b0a1d4bf51f628dd03cf1deea5b4c5922ba8cd329aa78f6af9304fb292b8",
+ "plan_sha256": "ff29fda92204cdf3be9560c1ffab4f18dbe721831c78f2602a7507534a5c119e",
+ "reference_hashes": {
+  "R": {
+   "codes": "385576322126dad4f94c23721de9cba0a0703bb953d127c65f30f5e5234314d8",
+   "motion": "28b9508623edd430e3c8445d610b64a4bf7c2167acbafbb5a9d01fa56da528f1",
+   "observations": "ffef2587caa0d8e4a9851debecb9d6a7279909652759f4bb139796eb0b640a2a",
+   "reference": "887a748a31cd4708888286cb76a0be05051cbdd83005c9f7de1246d45bec7cc1"
+  },
+  "X": {
+   "codes": "237089f60274a12283d0295a1c331d24101b2d877c2b14d8c0745ad8800fe436",
+   "motion": "28b9508623edd430e3c8445d610b64a4bf7c2167acbafbb5a9d01fa56da528f1",
+   "observations": "7efa23fd9646db3e8b9f86095b4bd43d64b304d784e1e0b103b55d954f4b4c17",
+   "reference": "f13e013cb1bcb8c778e5d5ffd184147475484111b2dd44f709bb42165214a796"
+  },
+  "Y": {
+   "codes": "13ac4925c543b260a3fc4db194bef1182f6e2393df520f607d69f181dc68120d",
+   "motion": "28b9508623edd430e3c8445d610b64a4bf7c2167acbafbb5a9d01fa56da528f1",
+   "observations": "d0b24927f42e935afebd38694e72a14c9fb2448fad439f3fffc9383c521b4f22",
+   "reference": "ffad7963bdec6303b8ebd354700b7e70a97ca26ff98a5c91f4350f4b20f4f9b6"
+  }
+ },
+ "source_hashes": {
+  "plans/E19_selective_fallback_20261220.md": "ff29fda92204cdf3be9560c1ffab4f18dbe721831c78f2602a7507534a5c119e",
+  "results/e13/eye_evidence.json": "fb4cc34d4bd6131d4811bd434c6c6e962f0c5e0a8fa5913ad23b1f778995491f",
+  "results/e14/eye_evidence.json": "fd0f01cd4f951af1af15da7a2f3078a4bcde42635ed011e0ccc0516ce9b9658b",
+  "results/e14/eye_verdicts.json": "c0c7980e84e14c359e1bcec31671034ebd384ed0105980cc903ac3edc8393316",
+  "results/e14/offline/Zrrandf_2.json": "908260e70eba88f566f886c5cd62f6a6cc1c730e7c3c8ef85b9d44f695c2e547",
+  "results/e14/offline/Zrrandf_4.json": "5f0ce571150dba36834eb08aa547185b2b676ad161804889d575736762c31796",
+  "results/exp/e15_base/rep1-20261218-183612/codes.json": "97a218867e16dfebeb3b0c434e8e1a146158b8af5998041219a1bd00a4c66d9b",
+  "results/exp/e15_base/rep1-20261218-183612/motion.csv": "28b9508623edd430e3c8445d610b64a4bf7c2167acbafbb5a9d01fa56da528f1",
+  "results/exp/e15_base/rep1-20261218-183612/obs.json": "c6d18afb2defce64dcb5b2135353c3051bd4612eded1587e62cf4f77cde694d9",
+  "results/exp/e15e_a1/rep1-20261219-185238/codes.json": "e071e322a41391dc5df6ea2b1c5e7dd4a535e97a30d678927c14ec69f07c2aec",
+  "results/exp/e15e_a1/rep1-20261219-185238/fb_obs.jsonl": "1d4c6fa8517e6fe3a4c4c16c7d44a15571e977e42dd291296ee550bf05e757af",
+  "results/exp/e15e_a1/rep1-20261219-185238/fb_sel.jsonl": "b70e1705d7a870c40236d4f01c9d5cd354efc04655335339e2e425f6357534c3",
+  "results/exp/e15e_a1/rep1-20261219-185238/motion.csv": "28b9508623edd430e3c8445d610b64a4bf7c2167acbafbb5a9d01fa56da528f1",
+  "results/exp/e15e_a1/rep1-20261219-185238/obs.json": "aebc45546d836a145963630216081cf484f6db0838554dede3e5a3419be6a51c"
+ },
+ "special_original_frames": [
+  1159,
+  1189,
+  1372,
+  1925,
+  1933,
+  3132,
+  3133,
+  3134,
+  3135,
+  3136,
+  3137,
+  3138,
+  3139,
+  3140,
+  3141,
+  3142,
+  3143,
+  3144,
+  3145,
+  3146,
+  3147,
+  3148,
+  3149,
+  3150,
+  3415,
+  3782,
+  3792,
+  3956,
+  4133,
+  4139,
+  4154,
+  4204,
+  4205,
+  4208,
+  4261
+ ],
+ "status": "ready"
+}

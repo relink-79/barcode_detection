@@ -164,6 +164,53 @@ nd('e8', 'e8_live', E7, *W3, '--dump-obs', '--motion', 'thread', '--live-judge',
 #   --prof 는 시간만 더 기록하고 해독 결과를 바꾸지 않아야 한다(9c 오프라인 점검, 9d 에서 V2 로 확인). 켠 실행은 성능 측정으로 세지 않는다.
 nd('e9', 'e9_off', E7, *W3, '--dump-obs', '--motion', 'thread')
 nd('e9', 'e9_prof', E7, *W3, '--dump-obs', '--motion', 'thread', '--prof')
+# E11 (plans/E11_nd9_speedup_20261215.md): 결과는 그대로 두고 지연을 줄이는 사다리. e11_base = e9_off 와 인자가 같은 같은 날 대조군.
+#   _m = + --motion post (A2), _mf = + fpar=1 (A4), _mfs = + rsplit=2 (A5). _mfsx(11b 에서 고른 B안)·_last_t2(+ cvt=2, A1)는 계획 세션의 11b 판정 뒤에 추가한다.
+#   e11_m_live = e11_m + 라이브 판정(11a 확인용 1회, 받는 프로세스 없는 로컬 포트: e8_live 와 같은 조건. 지연 값은 판정하지 않는다)
+nd('e11', 'e11_base', E7, *W3, '--dump-obs', '--motion', 'thread')
+nd('e11', 'e11_m', E7, *W3, '--dump-obs', '--motion', 'post')
+nd('e11', 'e11_mf', f'{E7};fpar=1', *W3, '--dump-obs', '--motion', 'post')
+nd('e11', 'e11_mfs', f'{E7};fpar=1;rsplit=2', *W3, '--dump-obs', '--motion', 'post')
+nd('e11', 'e11_m_live', E7, *W3, '--dump-obs', '--motion', 'post', '--live-judge', '--emit', '127.0.0.1:59999')
+# 11b 판정(계획서 9-7절, 2026-12-16 12:0x): B2(dsc=0)를 쓴다. e11_last_t2 = e11_mfsx + cvt=2 (A1, 프로세스 전체 cv2 스레드 수라 마지막).
+nd('e11', 'e11_mfsx', f'{E7};fpar=1;rsplit=2;dsc=0', *W3, '--dump-obs', '--motion', 'post')
+nd('e11', 'e11_last_t2', f'{E7};fpar=1;rsplit=2;dsc=0;cvt=2', *W3, '--dump-obs', '--motion', 'post')
+# 11d (계획서 9-9절): e11_mfsx 와 인자가 같고 --prof(단계별 시간 기록, 보조 스레드 포함)만 더한다. 대조군 = 11c 의 e11_mfsx 3회. 켠 실행은 성능 측정으로 세지 않는다(V3 에서 비용만 본다).
+nd('e11', 'e11_prof', f'{E7};fpar=1;rsplit=2;dsc=0', *W3, '--dump-obs', '--motion', 'post', '--prof')
+# E13 13e (plans/E13_gallo_structure_decode_20261216.md 13e, 10-6·10-11절): e13_base = e11_mfsx 와 인자가 같은 같은 날 대조군. e13_fb = e13_base + 실패 ROI 대체 해독
+#   fb=zr;fbk=2;fbsel=lru (13d 사후 후보 Zrlru_2: zxing up4,clahe + 여백 확장·기울기 보정, 프레임마다 실패 ROI 2개, 자리 기억 LRU). 각 3회, 순서를 돌아가며 돈다.
+# 12-18 계획 세션 결정(E13 계획서 10-12절): 실시간 시험(측정 아님)에서 cv2 스레드 과다로 fb P95 94 ms 가 나와 e13_base·e13_fb 양쪽에 cvt=2 를 똑같이 더한다.
+#   cvt=2 는 E11 A1 에서 출력이 같음을 확인한 기존 옵션. 결과를 본 뒤 고른 구성이므로 보고서에 그렇게 적는다. 계획 구성(cvt 없음)은 본 측정을 하지 않았다.
+E13B = f'{E7};fpar=1;rsplit=2;dsc=0;cvt=2'
+nd('e13', 'e13_base', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e13', 'e13_fb', f'{E13B};fb=zr;fbk=2;fbsel=lru', *W3, '--dump-obs', '--motion', 'post')
+# E13 규칙 밖 탐색(계획서 10-12절 4, 사용자 결정을 계획 세션이 전달): 정식 13e 와 섞지 않는다. 대조군은 탐색 전용(e13x_*, 인자는 e13_base 와 같다), 안은 e13_fb4(Zrlru_4: 실패 ROI 4개 자리 기억 LRU)와 e13_fbr2(Zrrand_2: 실패 ROI 2개 무작위, 시드 20261216).
+nd('e13', 'e13x_b4', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e13', 'e13_fb4', f'{E13B};fb=zr;fbk=4;fbsel=lru', *W3, '--dump-obs', '--motion', 'post')
+nd('e13', 'e13x_br2', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e13', 'e13_fbr2', f'{E13B};fb=zr;fbk=2;fbsel=rand', *W3, '--dump-obs', '--motion', 'post')
+# (계획 세션 12-18: Zrrand_4 가 (라)를 지나 Zrlru_4 실시간을 대신하거나 더할지 사용자에게 묻는 중 -> 안만 미리 넣어 둔다. 사용자 답 전에는 돌리지 않는다)
+nd('e13', 'e13x_br4', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e13', 'e13_fbr4', f'{E13B};fb=zr;fbk=4;fbsel=rand', *W3, '--dump-obs', '--motion', 'post')
+# E14 8-11절 실시간 스모크(측정 아님, 판정에 안 씀): e13_base(cvt=2) + fb=zr;fbk=2;fbsel=randf(프레임별 시드) 를 앞 60초만 돌려 실시간 선택이 오프라인 Zr·randf·2 와 같은지 본다
+nd('e14', 'e14_smoke_randf', f'{E13B};fb=zr;fbk=2;fbsel=randf', *W3, '--dump-obs', '--motion', 'post', '--max-seconds', '60')
+# E14 14d (plans/E14_technique_bench_20261217.md 8-14·8-15절 14d 지시): 회차마다 e14d_base(= e13_base 와 인자가 같다: E13 결과와 폴더를 섞지 않으려고 이름만 다르다) -> e14d_t3c -> e14d_zr2(= E13 의 e13_fbr2 와 인자가 같은 Zrrand_2).
+#   e14d_t3c = e14d_base + 14b 동결 T3 로 randf 4개를 대체 해독하고 실시간 ·c(2프레임 합의, 두 관측 모두 원래 프레임·위치로 소급)를 거른다(nd.py fb=t3;fbc=1, expbench 의 e14_cfilter).
+nd('e14', 'e14d_base', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e14', 'e14d_t3c', f'{E13B};fb=t3;fbk=4;fbsel=randf;fbc=1', *W3, '--dump-obs', '--motion', 'post')
+nd('e14', 'e14d_zr2', f'{E13B};fb=zr;fbk=2;fbsel=rand', *W3, '--dump-obs', '--motion', 'post')
+# 14d 스모크(측정 아님, 판정에 안 씀): e14d_t3c 를 앞 60초만. 실시간 선택·원 출력이 오프라인 T3randf_4(results/e14/offline/T3randf_4.json)와 100% 같은지 본다(A6)
+nd('e14', 'e14d_smoke_t3c', f'{E13B};fb=t3;fbk=4;fbsel=randf;fbc=1', *W3, '--dump-obs', '--motion', 'post', '--max-seconds', '60')
+# E15 15a (plans/E15_cpu_relief_gpu_20261218.md 15a, 9-2절 ⓪①②층): e15_base = e13_base 와 인자가 같은 같은 날 기준선(새 단계 0 으로 처음 도는 묶음의 기준선 P95 확인용),
+#   e15_r = 기본안 R(E13B + fb=zr;fbk=2;fbsel=randf, 계측 없음), e15_r_prof = R + --prof --e15(단계·입력·잠금·CPU·sysfs 계측: 켠 실행은 판정에 쓰지 않는다),
+#   e15_k4s = R + 동기 fbk=4(Zr·randf·4, 계측 없음), e15_k4s_prof = + --prof --e15. 계측 비용은 e15_r 대 e15_r_prof, e15_k4s 대 e15_k4s_prof 로 본다.
+nd('e15', 'e15_base', E13B, *W3, '--dump-obs', '--motion', 'post')
+nd('e15', 'e15_r', f'{E13B};fb=zr;fbk=2;fbsel=randf', *W3, '--dump-obs', '--motion', 'post')
+nd('e15', 'e15_r_prof', f'{E13B};fb=zr;fbk=2;fbsel=randf', *W3, '--dump-obs', '--motion', 'post', '--prof', '--e15')
+nd('e15', 'e15_k4s', f'{E13B};fb=zr;fbk=4;fbsel=randf', *W3, '--dump-obs', '--motion', 'post')
+nd('e15', 'e15_k4s_prof', f'{E13B};fb=zr;fbk=4;fbsel=randf', *W3, '--dump-obs', '--motion', 'post', '--prof', '--e15')
+# 15a 스모크(측정 아님, 판정에 안 씀): 계측 켠 R 을 앞 60초만. 파일 형식과 계측 코드가 돌아가는지만 본다
+nd('e15', 'e15_smoke_prof', f'{E13B};fb=zr;fbk=2;fbsel=randf', *W3, '--dump-obs', '--motion', 'post', '--prof', '--e15', '--max-seconds', '60')
 # Exp7: TensorRT (INT8은 보정 데이터가 없어 실행하지 않음)
 add('exp7', 'trt_fp32', '--model', ENG32)
 add('exp7', 'trt_fp16', '--model', ENG16)

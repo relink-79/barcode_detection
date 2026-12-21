@@ -1,0 +1,1223 @@
+{
+  "schema": "e26_e13_member_join_recheck_v1",
+  "saved_signature_pair_additions_per_arm": 11,
+  "unique_existing_groups": 8,
+  "unique_true_new_groups": 3,
+  "true_new_group_keys": [
+    {
+      "cfg": "e23_s0",
+      "unit_key": "3339|0152735",
+      "text": "0152735"
+    },
+    {
+      "cfg": "e23_s1",
+      "unit_key": "3335|0152735",
+      "text": "0152735"
+    },
+    {
+      "cfg": "e23_s4",
+      "unit_key": "3343|0152735",
+      "text": "0152735"
+    }
+  ],
+  "e24_candidate_link_summary": {
+    "per_run_counts": {
+      "e23_s2": {
+        "actual": 881,
+        "restored_full": 2355
+      },
+      "e23_s4": {
+        "actual": 910,
+        "restored_full": 2353
+      },
+      "e23_s0": {
+        "actual": 914,
+        "restored_full": 2320
+      },
+      "e23_s3": {
+        "actual": 881,
+        "restored_full": 2297
+      },
+      "e23_s1": {
+        "actual": 919,
+        "restored_full": 2361
+      }
+    },
+    "aggregate_counts": {
+      "actual": 4505,
+      "restored_only": 7181,
+      "restored_full": 11686
+    },
+    "actual_unit_members": 211,
+    "restored_unit_members": 257,
+    "all_468_members_linked": true,
+    "raw_isolated_analysis_status": "failed",
+    "normalized_sample_differences": 0
+  },
+  "per_kind_summary": {
+    "actual": {
+      "signature_pair_additions": 11,
+      "existing_groups": 8,
+      "true_new_groups": 3,
+      "same_representative_evidence_additions": 5,
+      "representative_changes": 3
+    },
+    "restored": {
+      "signature_pair_additions": 11,
+      "existing_groups": 8,
+      "true_new_groups": 3,
+      "same_representative_evidence_additions": 6,
+      "representative_changes": 2
+    }
+  },
+  "per_run": {
+    "e23_s2": {
+      "actual": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 1,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s2",
+            "offset": 2,
+            "kind": "actual",
+            "new_unit_key": "1387|0395349",
+            "text": "0395349",
+            "signature_sha256": "b944f425ce992e2ae0a356e3708bea8a90698444ca158fec70c5ca43c9e4d989",
+            "baseline_unit_keys": [
+              "1387|0395349"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000428",
+              "A000436",
+              "A000446",
+              "A000464",
+              "A000469",
+              "A000474"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s2:1402:2",
+                "candidate_id": "e23_s2:1402:2",
+                "k": 1401,
+                "text": "0395349",
+                "verdict": "맞음",
+                "tids": [
+                  273
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 8,
+        "baseline_pending_count": 8,
+        "after_pending_count": 8,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      },
+      "restored": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 1,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s2",
+            "offset": 2,
+            "kind": "restored",
+            "new_unit_key": "1387|0395349",
+            "text": "0395349",
+            "signature_sha256": "b944f425ce992e2ae0a356e3708bea8a90698444ca158fec70c5ca43c9e4d989",
+            "baseline_unit_keys": [
+              "1387|0395349"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000428",
+              "A000436",
+              "A000446",
+              "A000464",
+              "A000469",
+              "A000474"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s2:1402:2",
+                "candidate_id": "e23_s2:1402:2",
+                "k": 1401,
+                "text": "0395349",
+                "verdict": "맞음",
+                "tids": [
+                  273
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 8,
+        "baseline_pending_count": 8,
+        "after_pending_count": 8,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      }
+    },
+    "e23_s4": {
+      "actual": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 3,
+        "removed_or_replaced_signature_pairs": 2,
+        "classifications": {
+          "existing_group_representative_changed": 1,
+          "existing_group_evidence_added_same_representative": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "actual",
+            "new_unit_key": "3138|0248921",
+            "text": "0248921",
+            "signature_sha256": "c46dfaa1f08265f5291095960d4c6add8299e9c2e2b1dc5977f4d19e90d1724a",
+            "baseline_unit_keys": [
+              "3144|0248921"
+            ],
+            "classification": "existing_group_representative_changed",
+            "baseline_candidate_ids": [
+              "A000571"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3139:1",
+                "candidate_id": "e23_s4:3139:1",
+                "k": 3138,
+                "text": "0248921",
+                "verdict": "맞음",
+                "tids": [
+                  367
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s4:3149:4",
+                "candidate_id": "e23_s4:3149:4",
+                "k": 3148,
+                "text": "0248921",
+                "verdict": "맞음",
+                "tids": [
+                  367
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "actual",
+            "new_unit_key": "3314|0149088",
+            "text": "0149088",
+            "signature_sha256": "9e011be972d360ee8172e06ee943aa93101af7238cff3d3a19522822a8bcc213",
+            "baseline_unit_keys": [
+              "3314|0149088"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000634",
+              "A000637",
+              "A000642",
+              "A000646",
+              "A000651",
+              "A000656",
+              "A000661",
+              "A000665",
+              "A000669"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3359:4",
+                "candidate_id": "e23_s4:3359:4",
+                "k": 3358,
+                "text": "0149088",
+                "verdict": "맞음",
+                "tids": [
+                  425
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "actual",
+            "new_unit_key": "3343|0152735",
+            "text": "0152735",
+            "signature_sha256": "5e7b70d52be379d176fbfd298e541ff96b9b7574c466d2718c09940183db3e77",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3344:11",
+                "candidate_id": "e23_s4:3344:11",
+                "k": 3343,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 7,
+        "after_units": 8,
+        "baseline_pending_count": 7,
+        "after_pending_count": 8,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      },
+      "restored": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 3,
+        "removed_or_replaced_signature_pairs": 2,
+        "classifications": {
+          "existing_group_representative_changed": 1,
+          "existing_group_evidence_added_same_representative": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "restored",
+            "new_unit_key": "3138|0248921",
+            "text": "0248921",
+            "signature_sha256": "c46dfaa1f08265f5291095960d4c6add8299e9c2e2b1dc5977f4d19e90d1724a",
+            "baseline_unit_keys": [
+              "3144|0248921"
+            ],
+            "classification": "existing_group_representative_changed",
+            "baseline_candidate_ids": [
+              "A000571"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3139:1",
+                "candidate_id": "e23_s4:3139:1",
+                "k": 3138,
+                "text": "0248921",
+                "verdict": "맞음",
+                "tids": [
+                  367
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s4:3149:4",
+                "candidate_id": "e23_s4:3149:4",
+                "k": 3148,
+                "text": "0248921",
+                "verdict": "맞음",
+                "tids": [
+                  367
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "restored",
+            "new_unit_key": "3314|0149088",
+            "text": "0149088",
+            "signature_sha256": "9e011be972d360ee8172e06ee943aa93101af7238cff3d3a19522822a8bcc213",
+            "baseline_unit_keys": [
+              "3314|0149088"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000634",
+              "A000637",
+              "A000642",
+              "A000646",
+              "A000651",
+              "A000656",
+              "A000661",
+              "A000665",
+              "A000669"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3359:4",
+                "candidate_id": "e23_s4:3359:4",
+                "k": 3358,
+                "text": "0149088",
+                "verdict": "맞음",
+                "tids": [
+                  425
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s4",
+            "offset": 4,
+            "kind": "restored",
+            "new_unit_key": "3343|0152735",
+            "text": "0152735",
+            "signature_sha256": "5e7b70d52be379d176fbfd298e541ff96b9b7574c466d2718c09940183db3e77",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s4:3344:11",
+                "candidate_id": "e23_s4:3344:11",
+                "k": 3343,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 9,
+        "baseline_pending_count": 8,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      }
+    },
+    "e23_s0": {
+      "actual": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 2,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_representative_changed": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s0",
+            "offset": 0,
+            "kind": "actual",
+            "new_unit_key": "3199|0343454",
+            "text": "0343454",
+            "signature_sha256": "f0f38d5e38984efe61588e485b36e8c55495378e31b0ce5acde773482be6d1d7",
+            "baseline_unit_keys": [
+              "3210|0343454"
+            ],
+            "classification": "existing_group_representative_changed",
+            "baseline_candidate_ids": [
+              "A000652",
+              "A000653"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s0:3200:14",
+                "candidate_id": "e23_s0:3200:14",
+                "k": 3199,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s0:3205:2",
+                "candidate_id": "e23_s0:3205:2",
+                "k": 3204,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s0",
+            "offset": 0,
+            "kind": "actual",
+            "new_unit_key": "3339|0152735",
+            "text": "0152735",
+            "signature_sha256": "57e0dff2fe656cac8914e91cf5e30436f187f45cecc75e91fd9f624e3a44f14b",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s0:3340:11",
+                "candidate_id": "e23_s0:3340:11",
+                "k": 3339,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 7,
+        "after_units": 8,
+        "baseline_pending_count": 7,
+        "after_pending_count": 8,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      },
+      "restored": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 2,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_representative_changed": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s0",
+            "offset": 0,
+            "kind": "restored",
+            "new_unit_key": "3199|0343454",
+            "text": "0343454",
+            "signature_sha256": "f0f38d5e38984efe61588e485b36e8c55495378e31b0ce5acde773482be6d1d7",
+            "baseline_unit_keys": [
+              "3210|0343454"
+            ],
+            "classification": "existing_group_representative_changed",
+            "baseline_candidate_ids": [
+              "A000652",
+              "A000653"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s0:3200:14",
+                "candidate_id": "e23_s0:3200:14",
+                "k": 3199,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s0:3205:2",
+                "candidate_id": "e23_s0:3205:2",
+                "k": 3204,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s0",
+            "offset": 0,
+            "kind": "restored",
+            "new_unit_key": "3339|0152735",
+            "text": "0152735",
+            "signature_sha256": "57e0dff2fe656cac8914e91cf5e30436f187f45cecc75e91fd9f624e3a44f14b",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s0:3340:11",
+                "candidate_id": "e23_s0:3340:11",
+                "k": 3339,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 9,
+        "baseline_pending_count": 8,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      }
+    },
+    "e23_s3": {
+      "actual": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 3,
+        "removed_or_replaced_signature_pairs": 3,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 2,
+          "existing_group_representative_changed": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "actual",
+            "new_unit_key": "1373|0395094",
+            "text": "0395094",
+            "signature_sha256": "ba99a7968fa350ca7ffc40a39cf478e7cecef63a6be8a4dbe01f0c58ff1f7095",
+            "baseline_unit_keys": [
+              "1373|0395094"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000385",
+              "A000394",
+              "A000403",
+              "A000408",
+              "A000423",
+              "A000433",
+              "A000434",
+              "A000439",
+              "A000446"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:1383:3",
+                "candidate_id": "e23_s3:1383:3",
+                "k": 1382,
+                "text": "0395094",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  262,
+                  268
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "actual",
+            "new_unit_key": "1388|0395349",
+            "text": "0395349",
+            "signature_sha256": "2a92a329c8647e7b8d9b6b7e9ad3b6f9c4258605f7c307255d8600cb51bfa62b",
+            "baseline_unit_keys": [
+              "1388|0395349"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000417",
+              "A000424",
+              "A000436",
+              "A000453",
+              "A000460",
+              "A000467"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:1403:0",
+                "candidate_id": "e23_s3:1403:0",
+                "k": 1402,
+                "text": "0395349",
+                "verdict": "맞음",
+                "tids": [
+                  273
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "actual",
+            "new_unit_key": "862|0086290",
+            "text": "0086290",
+            "signature_sha256": "53a420677fc1d011cfd71d34205af287d2d473dd7e9fc89c3d78af7e0537b36b",
+            "baseline_unit_keys": [
+              "878|0086290"
+            ],
+            "classification": "existing_group_representative_changed",
+            "baseline_candidate_ids": [
+              "A000103",
+              "A000105"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:863:3",
+                "candidate_id": "e23_s3:863:3",
+                "k": 862,
+                "text": "0086290",
+                "verdict": "확인 불가(충돌)",
+                "tids": [
+                  114
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s3:888:1",
+                "candidate_id": "e23_s3:888:1",
+                "k": 887,
+                "text": "0086290",
+                "verdict": "확인 불가(충돌)",
+                "tids": [
+                  114
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 9,
+        "after_units": 9,
+        "baseline_pending_count": 9,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      },
+      "restored": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 3,
+        "removed_or_replaced_signature_pairs": 3,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 3
+        },
+        "changes": [
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "restored",
+            "new_unit_key": "1373|0395094",
+            "text": "0395094",
+            "signature_sha256": "ba99a7968fa350ca7ffc40a39cf478e7cecef63a6be8a4dbe01f0c58ff1f7095",
+            "baseline_unit_keys": [
+              "1373|0395094"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000385",
+              "A000394",
+              "A000403",
+              "A000408",
+              "A000423",
+              "A000433",
+              "A000434",
+              "A000439",
+              "A000446"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:1383:3",
+                "candidate_id": "e23_s3:1383:3",
+                "k": 1382,
+                "text": "0395094",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  262,
+                  268
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "restored",
+            "new_unit_key": "1388|0395349",
+            "text": "0395349",
+            "signature_sha256": "2a92a329c8647e7b8d9b6b7e9ad3b6f9c4258605f7c307255d8600cb51bfa62b",
+            "baseline_unit_keys": [
+              "1388|0395349"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000417",
+              "A000424",
+              "A000436",
+              "A000453",
+              "A000460",
+              "A000467"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:1403:0",
+                "candidate_id": "e23_s3:1403:0",
+                "k": 1402,
+                "text": "0395349",
+                "verdict": "맞음",
+                "tids": [
+                  273
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s3",
+            "offset": 3,
+            "kind": "restored",
+            "new_unit_key": "838|0086290",
+            "text": "0086290",
+            "signature_sha256": "c6866f877c738a59bc9d8b57fbcd030b0f0af7ae1d9a1d4d7bfc27417df03d1d",
+            "baseline_unit_keys": [
+              "838|0086290"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000103",
+              "A000105",
+              "R000385",
+              "R000389",
+              "R000393",
+              "R000396",
+              "R000402",
+              "R000404",
+              "R000408"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s3:863:3",
+                "candidate_id": "e23_s3:863:3",
+                "k": 862,
+                "text": "0086290",
+                "verdict": "확인 불가(충돌)",
+                "tids": [
+                  114
+                ],
+                "resolution": null
+              },
+              {
+                "retry_id": "e23_s3:888:1",
+                "candidate_id": "e23_s3:888:1",
+                "k": 887,
+                "text": "0086290",
+                "verdict": "확인 불가(충돌)",
+                "tids": [
+                  114
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 9,
+        "after_units": 9,
+        "baseline_pending_count": 9,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      }
+    },
+    "e23_s1": {
+      "actual": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 2,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s1",
+            "offset": 1,
+            "kind": "actual",
+            "new_unit_key": "3196|0343454",
+            "text": "0343454",
+            "signature_sha256": "e699b77acd2f4c580b2e495dca7a7a3bd2ca54f690bab6d0b9d7cc5398b74258",
+            "baseline_unit_keys": [
+              "3196|0343454"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000645",
+              "A000650",
+              "A000653"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s1:3211:5",
+                "candidate_id": "e23_s1:3211:5",
+                "k": 3210,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s1",
+            "offset": 1,
+            "kind": "actual",
+            "new_unit_key": "3335|0152735",
+            "text": "0152735",
+            "signature_sha256": "7c1a8f3b18465f97f46c0e8e6a86e1dd5068ec49163f442c4d4bfd9741edbf20",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s1:3336:11",
+                "candidate_id": "e23_s1:3336:11",
+                "k": 3335,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 9,
+        "baseline_pending_count": 8,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      },
+      "restored": {
+        "baseline_reproduced": true,
+        "post_retry_reproduced": true,
+        "baseline_members_reproduced": true,
+        "post_retry_members_reproduced": true,
+        "changed_pending_signature_pairs": 2,
+        "removed_or_replaced_signature_pairs": 1,
+        "classifications": {
+          "existing_group_evidence_added_same_representative": 1,
+          "true_new_group": 1
+        },
+        "changes": [
+          {
+            "cfg": "e23_s1",
+            "offset": 1,
+            "kind": "restored",
+            "new_unit_key": "3196|0343454",
+            "text": "0343454",
+            "signature_sha256": "e699b77acd2f4c580b2e495dca7a7a3bd2ca54f690bab6d0b9d7cc5398b74258",
+            "baseline_unit_keys": [
+              "3196|0343454"
+            ],
+            "classification": "existing_group_evidence_added_same_representative",
+            "baseline_candidate_ids": [
+              "A000645",
+              "A000650",
+              "A000653"
+            ],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s1:3211:5",
+                "candidate_id": "e23_s1:3211:5",
+                "k": 3210,
+                "text": "0343454",
+                "verdict": "확인 불가(복수)",
+                "tids": [
+                  397,
+                  400
+                ],
+                "resolution": null
+              }
+            ]
+          },
+          {
+            "cfg": "e23_s1",
+            "offset": 1,
+            "kind": "restored",
+            "new_unit_key": "3335|0152735",
+            "text": "0152735",
+            "signature_sha256": "7c1a8f3b18465f97f46c0e8e6a86e1dd5068ec49163f442c4d4bfd9741edbf20",
+            "baseline_unit_keys": [],
+            "classification": "true_new_group",
+            "baseline_candidate_ids": [],
+            "retry_evidence": [
+              {
+                "retry_id": "e23_s1:3336:11",
+                "candidate_id": "e23_s1:3336:11",
+                "k": 3335,
+                "text": "0152735",
+                "verdict": "확인 불가(라벨 없음)",
+                "tids": [
+                  438
+                ],
+                "resolution": null
+              }
+            ]
+          }
+        ],
+        "baseline_units": 8,
+        "after_units": 9,
+        "baseline_pending_count": 8,
+        "after_pending_count": 9,
+        "wrong_count_before": 0,
+        "wrong_count_after": 0,
+        "unknown_count_before": 0,
+        "unknown_count_after": 0,
+        "label_errors_before": 0,
+        "label_errors_after": 0
+      }
+    }
+  },
+  "retry_verdict_counts": {
+    "맞음": 5,
+    "확인 불가(라벨 없음)": 3,
+    "확인 불가(복수)": 4,
+    "확인 불가(충돌)": 2
+  },
+  "retry_member_evidence": [
+    {
+      "retry_id": "e23_s0:3200:14",
+      "candidate_id": "e23_s0:3200:14",
+      "k": 3199,
+      "text": "0343454",
+      "verdict": "확인 불가(복수)",
+      "tids": [
+        397,
+        400
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s0:3205:2",
+      "candidate_id": "e23_s0:3205:2",
+      "k": 3204,
+      "text": "0343454",
+      "verdict": "확인 불가(복수)",
+      "tids": [
+        397,
+        400
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s0:3340:11",
+      "candidate_id": "e23_s0:3340:11",
+      "k": 3339,
+      "text": "0152735",
+      "verdict": "확인 불가(라벨 없음)",
+      "tids": [
+        438
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s1:3211:5",
+      "candidate_id": "e23_s1:3211:5",
+      "k": 3210,
+      "text": "0343454",
+      "verdict": "확인 불가(복수)",
+      "tids": [
+        397,
+        400
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s1:3336:11",
+      "candidate_id": "e23_s1:3336:11",
+      "k": 3335,
+      "text": "0152735",
+      "verdict": "확인 불가(라벨 없음)",
+      "tids": [
+        438
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s2:1402:2",
+      "candidate_id": "e23_s2:1402:2",
+      "k": 1401,
+      "text": "0395349",
+      "verdict": "맞음",
+      "tids": [
+        273
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s3:1383:3",
+      "candidate_id": "e23_s3:1383:3",
+      "k": 1382,
+      "text": "0395094",
+      "verdict": "확인 불가(복수)",
+      "tids": [
+        262,
+        268
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s3:1403:0",
+      "candidate_id": "e23_s3:1403:0",
+      "k": 1402,
+      "text": "0395349",
+      "verdict": "맞음",
+      "tids": [
+        273
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s3:863:3",
+      "candidate_id": "e23_s3:863:3",
+      "k": 862,
+      "text": "0086290",
+      "verdict": "확인 불가(충돌)",
+      "tids": [
+        114
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s3:888:1",
+      "candidate_id": "e23_s3:888:1",
+      "k": 887,
+      "text": "0086290",
+      "verdict": "확인 불가(충돌)",
+      "tids": [
+        114
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s4:3139:1",
+      "candidate_id": "e23_s4:3139:1",
+      "k": 3138,
+      "text": "0248921",
+      "verdict": "맞음",
+      "tids": [
+        367
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s4:3149:4",
+      "candidate_id": "e23_s4:3149:4",
+      "k": 3148,
+      "text": "0248921",
+      "verdict": "맞음",
+      "tids": [
+        367
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s4:3344:11",
+      "candidate_id": "e23_s4:3344:11",
+      "k": 3343,
+      "text": "0152735",
+      "verdict": "확인 불가(라벨 없음)",
+      "tids": [
+        438
+      ],
+      "resolution": null
+    },
+    {
+      "retry_id": "e23_s4:3359:4",
+      "candidate_id": "e23_s4:3359:4",
+      "k": 3358,
+      "text": "0149088",
+      "verdict": "맞음",
+      "tids": [
+        425
+      ],
+      "resolution": null
+    }
+  ]
+}

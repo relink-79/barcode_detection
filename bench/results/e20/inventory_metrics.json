@@ -1,0 +1,229 @@
+{
+ "e20_20a_B": {
+  "listed_read": 284,
+  "pair_agreement": {
+   "count": 4135,
+   "total": 4140,
+   "rate": 0.998792270531401
+  },
+  "misplacement_recall_proxy": {
+   "count": 12,
+   "total": 13,
+   "rate": 0.9230769230769231
+  },
+  "known_move_detected": true,
+  "missed_misplacements": [
+   "0343454"
+  ],
+  "extra_candidates": [],
+  "before_first_label": [],
+  "outside_span": [],
+  "other_shelf": [],
+  "unlisted": [
+   "0300527",
+   "0302703",
+   "0386290",
+   "0630666",
+   "0727331",
+   "0810276",
+   "0810281",
+   "0810284",
+   "0810285",
+   "5318456"
+  ],
+  "unseen": [
+   "0081421",
+   "0125775",
+   "0149088",
+   "0191833",
+   "0212787",
+   "0248921",
+   "0250932",
+   "0250937",
+   "0343454",
+   "0390028",
+   "0395094",
+   "0395095",
+   "0395348",
+   "0395349",
+   "0810195",
+   "0810196",
+   "0810197"
+  ],
+  "video_absence_recall": {
+   "count": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "missed_absences": [],
+  "physical_absence_recall": null,
+  "false_alerts": [
+   "0081421",
+   "0125775",
+   "0149088",
+   "0191833",
+   "0212787",
+   "0248921",
+   "0250932",
+   "0250937",
+   "0343454",
+   "0390028",
+   "0395094",
+   "0395095",
+   "0395348",
+   "0395349"
+  ],
+  "false_alert_rate": {
+   "count": 14,
+   "total": 298,
+   "rate": 0.04697986577181208
+  },
+  "false_share_of_alerts": {
+   "count": 14,
+   "total": 17,
+   "rate": 0.8235294117647058
+  }
+ },
+ "e20_20a_D0": {
+  "listed_read": 284,
+  "pair_agreement": {
+   "count": 4135,
+   "total": 4140,
+   "rate": 0.998792270531401
+  },
+  "misplacement_recall_proxy": {
+   "count": 12,
+   "total": 13,
+   "rate": 0.9230769230769231
+  },
+  "known_move_detected": true,
+  "missed_misplacements": [
+   "0343454"
+  ],
+  "extra_candidates": [],
+  "before_first_label": [],
+  "outside_span": [],
+  "other_shelf": [],
+  "unlisted": [
+   "0300527",
+   "0302703",
+   "0386290",
+   "0630666",
+   "0727331",
+   "0810276",
+   "0810281",
+   "0810284",
+   "0810285",
+   "5318456"
+  ],
+  "unseen": [
+   "0081421",
+   "0125775",
+   "0149088",
+   "0191833",
+   "0212787",
+   "0248921",
+   "0250932",
+   "0250937",
+   "0343454",
+   "0390028",
+   "0395094",
+   "0395095",
+   "0395348",
+   "0395349",
+   "0810195",
+   "0810196",
+   "0810197"
+  ],
+  "video_absence_recall": {
+   "count": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "missed_absences": [],
+  "physical_absence_recall": null,
+  "false_alerts": [
+   "0081421",
+   "0125775",
+   "0149088",
+   "0191833",
+   "0212787",
+   "0248921",
+   "0250932",
+   "0250937",
+   "0343454",
+   "0390028",
+   "0395094",
+   "0395095",
+   "0395348",
+   "0395349"
+  ],
+  "false_alert_rate": {
+   "count": 14,
+   "total": 298,
+   "rate": 0.04697986577181208
+  },
+  "false_share_of_alerts": {
+   "count": 14,
+   "total": 17,
+   "rate": 0.8235294117647058
+  }
+ },
+ "e20_20a_G0": {
+  "listed_read": 297,
+  "pair_agreement": {
+   "count": 4474,
+   "total": 4479,
+   "rate": 0.9988836793927216
+  },
+  "misplacement_recall_proxy": {
+   "count": 13,
+   "total": 13,
+   "rate": 1.0
+  },
+  "known_move_detected": true,
+  "missed_misplacements": [],
+  "extra_candidates": [],
+  "before_first_label": [],
+  "outside_span": [],
+  "other_shelf": [],
+  "unlisted": [
+   "0300527",
+   "0302703",
+   "0386290",
+   "0630666",
+   "0727331",
+   "0810276",
+   "0810281",
+   "0810284",
+   "0810285",
+   "5318456"
+  ],
+  "unseen": [
+   "0125775",
+   "0810195",
+   "0810196",
+   "0810197"
+  ],
+  "video_absence_recall": {
+   "count": 3,
+   "total": 3,
+   "rate": 1.0
+  },
+  "missed_absences": [],
+  "physical_absence_recall": null,
+  "false_alerts": [
+   "0125775"
+  ],
+  "false_alert_rate": {
+   "count": 1,
+   "total": 298,
+   "rate": 0.003355704697986577
+  },
+  "false_share_of_alerts": {
+   "count": 1,
+   "total": 4,
+   "rate": 0.25
+  }
+ }
+}

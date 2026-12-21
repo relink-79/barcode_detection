@@ -1,0 +1,58 @@
+# E22 YOLO start-offset measurements
+
+- Plan: `E22_yolo_offsets_20261220.md`; order: `2 → 4 → 0 → 3 → 1`.
+- Each row is one full replay of the same 4,337-frame video. The 4,337 base completions and 867/868 auxiliary requests have separate denominators. These are observed differences across sampling offsets in this recording.
+
+## Overall result
+
+- **Realtime:** 3/5 offsets passed (`s=0, 3, 1`); the five-offset condition did not pass. `s=2` had one decode-queue rejection at k=3412. `s=4` missed base keys 2799 and 2806, leaving whole-video final completion at 4335/4337. Auxiliary merge P95 stayed below 500 ms in all five runs; individual maxima above 500 ms are diagnostic.
+- **Shelf and safety:** none met the full gate. Auto-location was 290–293/296, and 8–9 safety units remained unresolved. All runs retained 12/12 shelf labels, zero other-shelf assignments, and detected 0372674. E20b remains stopped and operating defaults are unchanged.
+
+| Offset | Scheduled | Base P95 ms | Sidecar merge P95/max ms | >500 ms | Base complete | Detect/decode/merge | Queue high water | Final overall complete | Realtime | Auto located / 296 | Safety unresolved |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|
+| 2 | 867 | 63.90 | 219.69/921.50 | 14 | 4337/4337 | 867/866/866 of 867 | 4/4 | 4336/4337 | False | 291/296 | 8 |
+| 4 | 867 | 68.56 | 209.48/646.99 | 6 | 4335/4337 | 867/867/866 of 867 | 3/4 | 4335/4337 | False | 293/296 | 9 |
+| 0 | 868 | 61.08 | 213.10/742.23 | 7 | 4337/4337 | 868/868/868 of 868 | 3/4 | 4337/4337 | True | 293/296 | 8 |
+| 3 | 867 | 63.59 | 224.12/616.59 | 7 | 4337/4337 | 867/867/867 of 867 | 3/4 | 4337/4337 | True | 290/296 | 9 |
+| 1 | 868 | 60.92 | 199.28/628.30 | 5 | 4337/4337 | 868/868/868 of 868 | 3/4 | 4337/4337 | True | 291/296 | 8 |
+
+## Offset-specific detail
+
+- **s=2**: scheduled keys `True` (867, last 4332); base missing []; decode queue drops [3412]; detector queue drops []; errors {'detection': [], 'decode': [], 'merge': []}. Base P95/P99/max 63.90/120.61/197.94 ms. Sidecar P95/P99/max 219.6948212440475/647.6157771568979/921.4954279887024 ms; >500 ms at [{'k': 1397, 'latency_ms': 577.6542840176262}, {'k': 1402, 'latency_ms': 651.982677023625}, {'k': 1407, 'latency_ms': 650.9394409949891}, {'k': 1412, 'latency_ms': 628.9376030035783}, {'k': 1417, 'latency_ms': 562.5975450093392}, {'k': 3367, 'latency_ms': 513.7641959881876}, {'k': 3372, 'latency_ms': 645.8261120133102}, {'k': 3377, 'latency_ms': 767.2259690007195}, {'k': 3382, 'latency_ms': 826.0842029994819}, {'k': 3387, 'latency_ms': 921.4954279887024}, {'k': 3392, 'latency_ms': 839.9238749989308}, {'k': 3397, 'latency_ms': 747.8757080098148}, {'k': 3402, 'latency_ms': 738.8263439934235}, {'k': 3407, 'latency_ms': 658.2305360061582}].
+  Whole-video final completion: 4336/4337; missing [3412]. Input gap P95/P99/max 33.57120999862673/34.95354818733176/47.525239002425224 ms; >100 ms 0. CPU 3.087 s/video-s; mean power 9.553925520695651 W; peak memory 5755 MiB; max temperature 54.75 °C; OC events 0.
+  Shelf: 297 books read; auto-located 291/296; order 4474/4479 (99.888%); misplacement proxy 13/13; video absence 3/3; false alerts 1/298; other shelf 0; unlisted ['0300527', '0302703', '0386290', '0630666', '0727331', '0810276', '0810281', '0810284', '0810285', '5318456']; labels 12/12; 0372674 detected True; auxiliary candidates 2414; safety unresolved 8; shelf/safety gate False.
+  Failed book causes are in `posthoc/e22_s2/book_causes.json`; full candidate evidence and accepted/held status are in `posthoc/e22_s2/aux_candidates.json`.
+- **s=4**: scheduled keys `True` (867, last 4334); base missing [2799, 2806]; decode queue drops []; detector queue drops []; errors {'detection': [], 'decode': [], 'merge': []}. Base P95/P99/max 68.56/128.86/208.69 ms. Sidecar P95/P99/max 209.48228499037214/387.1703172408163/646.9882269739173 ms; >500 ms at [{'k': 1394, 'latency_ms': 544.173101981869}, {'k': 1399, 'latency_ms': 589.9859289929736}, {'k': 1404, 'latency_ms': 646.9882269739173}, {'k': 1409, 'latency_ms': 625.1802829792723}, {'k': 1414, 'latency_ms': 582.7081450261176}, {'k': 1419, 'latency_ms': 506.4077160204761}].
+  Whole-video final completion: 4335/4337; missing [2799, 2806]. Input gap P95/P99/max 33.47794301225804/34.66559805092402/1821.9198790029623 ms; >100 ms 1. CPU 3.083 s/video-s; mean power 9.548402892906816 W; peak memory 5698 MiB; max temperature 55.062 °C; OC events 0.
+  Shelf: 298 books read; auto-located 293/296; order 4495/4500 (99.889%); misplacement proxy 13/13; video absence 3/3; false alerts 0/298; other shelf 0; unlisted ['0300527', '0302703', '0386290', '0630666', '0727331', '0810276', '0810281', '0810284', '0810285', '5318456']; labels 12/12; 0372674 detected True; auxiliary candidates 2415; safety unresolved 9; shelf/safety gate False.
+  Failed book causes are in `posthoc/e22_s4/book_causes.json`; full candidate evidence and accepted/held status are in `posthoc/e22_s4/aux_candidates.json`.
+- **s=0**: scheduled keys `True` (868, last 4335); base missing []; decode queue drops []; detector queue drops []; errors {'detection': [], 'decode': [], 'merge': []}. Base P95/P99/max 61.08/71.58/132.94 ms. Sidecar P95/P99/max 213.09541570517467/408.85650554613903/742.2327199892607 ms; >500 ms at [{'k': 1390, 'latency_ms': 563.2149309967645}, {'k': 1395, 'latency_ms': 626.5384680009447}, {'k': 1400, 'latency_ms': 662.173251999775}, {'k': 1405, 'latency_ms': 742.2327199892607}, {'k': 1410, 'latency_ms': 717.2122820047662}, {'k': 1415, 'latency_ms': 660.312165011419}, {'k': 1420, 'latency_ms': 577.0572600013111}].
+  Whole-video final completion: 4337/4337; missing []. Input gap P95/P99/max 33.49788700870704/34.647262645012226/43.79595798673108 ms; >100 ms 0. CPU 3.089 s/video-s; mean power 9.562990292665972 W; peak memory 5739 MiB; max temperature 55.093 °C; OC events 0.
+  Shelf: 297 books read; auto-located 293/296; order 4474/4479 (99.888%); misplacement proxy 13/13; video absence 3/3; false alerts 1/298; other shelf 0; unlisted ['0300527', '0302703', '0386290', '0630666', '0727331', '0810276', '0810281', '0810284', '0810285', '5318456']; labels 12/12; 0372674 detected True; auxiliary candidates 2394; safety unresolved 8; shelf/safety gate False.
+  Failed book causes are in `posthoc/e22_s0/book_causes.json`; full candidate evidence and accepted/held status are in `posthoc/e22_s0/aux_candidates.json`.
+- **s=3**: scheduled keys `True` (867, last 4333); base missing []; decode queue drops []; detector queue drops []; errors {'detection': [], 'decode': [], 'merge': []}. Base P95/P99/max 63.59/90.85/200.02 ms. Sidecar P95/P99/max 224.12290482025116/479.6870391786804/616.5903130022343 ms; >500 ms at [{'k': 1138, 'latency_ms': 580.3219430090394}, {'k': 1143, 'latency_ms': 518.1490080140065}, {'k': 1148, 'latency_ms': 537.0021499984432}, {'k': 1398, 'latency_ms': 561.8782799865585}, {'k': 1403, 'latency_ms': 616.5903130022343}, {'k': 1408, 'latency_ms': 610.1929360011127}, {'k': 1413, 'latency_ms': 568.9575360156596}].
+  Whole-video final completion: 4337/4337; missing []. Input gap P95/P99/max 33.54518475680379/34.86529119400075/88.0763090099208 ms; >100 ms 0. CPU 3.080 s/video-s; mean power 9.558005385257303 W; peak memory 5809 MiB; max temperature 55.218 °C; OC events 0.
+  Shelf: 297 books read; auto-located 290/296; order 4474/4479 (99.888%); misplacement proxy 13/13; video absence 3/3; false alerts 1/298; other shelf 0; unlisted ['0300527', '0302703', '0386290', '0630666', '0727331', '0810276', '0810281', '0810284', '0810285', '5318456']; labels 12/12; 0372674 detected True; auxiliary candidates 2352; safety unresolved 9; shelf/safety gate False.
+  Failed book causes are in `posthoc/e22_s3/book_causes.json`; full candidate evidence and accepted/held status are in `posthoc/e22_s3/aux_candidates.json`.
+- **s=1**: scheduled keys `True` (868, last 4336); base missing []; decode queue drops []; detector queue drops []; errors {'detection': [], 'decode': [], 'merge': []}. Base P95/P99/max 60.92/69.37/92.99 ms. Sidecar P95/P99/max 199.2806527458015/351.9881525400002/628.3021519775502 ms; >500 ms at [{'k': 1396, 'latency_ms': 530.1678249961697}, {'k': 1401, 'latency_ms': 586.8433009891305}, {'k': 1406, 'latency_ms': 628.3021519775502}, {'k': 1411, 'latency_ms': 606.1895430029836}, {'k': 1416, 'latency_ms': 546.4299589802977}].
+  Whole-video final completion: 4337/4337; missing []. Input gap P95/P99/max 33.4962052438641/34.55124389874981/40.8275639929343 ms; >100 ms 0. CPU 3.079 s/video-s; mean power 9.545672075078206 W; peak memory 5808 MiB; max temperature 55.187 °C; OC events 0.
+  Shelf: 297 books read; auto-located 291/296; order 4474/4479 (99.888%); misplacement proxy 13/13; video absence 3/3; false alerts 1/298; other shelf 0; unlisted ['0300527', '0302703', '0386290', '0630666', '0727331', '0810276', '0810281', '0810284', '0810285', '5318456']; labels 12/12; 0372674 detected True; auxiliary candidates 2443; safety unresolved 8; shelf/safety gate False.
+  Failed book causes are in `posthoc/e22_s1/book_causes.json`; full candidate evidence and accepted/held status are in `posthoc/e22_s1/aux_candidates.json`.
+
+## Book variation across offsets
+
+- `0086290` (failed_every_offset): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0125775` (varies): recognized {'2': False, '4': True, '0': False, '3': True, '1': True}; auto-located {'2': False, '4': True, '0': False, '3': True, '1': True}.
+- `0152119` (failed_every_offset): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0175650` (failed_every_offset): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0191833` (varies): recognized {'2': True, '4': True, '0': True, '3': False, '1': True}; auto-located {'2': True, '4': True, '0': True, '3': False, '1': True}.
+- `0250937` (varies): recognized {'2': True, '4': True, '0': True, '3': True, '1': False}; auto-located {'2': True, '4': True, '0': True, '3': True, '1': False}.
+- `0300679` (varies): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': False, '0': True, '3': False, '1': False}.
+- `0300682` (varies): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': True, '0': True, '3': False, '1': False}.
+- `0343454` (failed_every_offset): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0395094` (varies): recognized {'2': True, '4': True, '0': True, '3': True, '1': True}; auto-located {'2': True, '4': True, '0': True, '3': False, '1': True}.
+- `0810195` (failed_every_offset): recognized {'2': False, '4': False, '0': False, '3': False, '1': False}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0810196` (failed_every_offset): recognized {'2': False, '4': False, '0': False, '3': False, '1': False}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+- `0810197` (failed_every_offset): recognized {'2': False, '4': False, '0': False, '3': False, '1': False}; auto-located {'2': False, '4': False, '0': False, '3': False, '1': False}.
+
+E20b remains stopped. No operating default was changed. Detailed counts, stage audits, latency distributions, candidate records, and per-book cause reconciliation are in `analysis.json` and the linked per-offset artifacts.

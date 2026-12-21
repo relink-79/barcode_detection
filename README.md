@@ -9,7 +9,7 @@
 | [yolo_lenet](yolo_lenet/README.md) | BarBeR YOLO 검출 → 원본 디코딩 → 실패 영역 LENet 복원 → 재디코딩 | 비교 영상, 프레임별 JSONL, CSV, 집계 JSON |
 | [grounding_dino](grounding_dino/README.md) | 텍스트 프롬프트로 바코드 후보 영역 검출, CPU/CUDA 프로파일링 | 검출 영상, 위치·처리 시간 JSON, 프로파일 trace |
 | [barcode-reader](barcode-reader/README.md) | Jetson + USB 카메라로 책장 바코드를 읽고 책장별로 정리, 도서 목록(xlsx)과 대조 | 인식 값, 책장별 목록, 카탈로그 대조 결과 |
-| bench | Jetson 벤치마크·실험(E0~E9): 검출·해독 지연, 책장 슬롯 배정, 실행 스크립트 | 실험 계획(`bench/plans`), 보고서·그림·런별 요약(`bench/results`) |
+| [bench](#jetson-실험) | Jetson 실험 E0–E28, 바코드 검출·해독, 서가 배정과 마감 | [실험 계획](bench/plans), [결과 종합 문서](bench/results/barcode_experiments_E00-E28_20261221.docx) |
 
 YOLOv8s와 YOLO + LENet은 서로 다른 모델과 클래스 구성을 사용합니다. Grounding DINO는 위치를 찾으며 바코드 값을 읽지는 않습니다. 디코딩 응답은 실물 정답값과 대조하기 전까지 인식 후보입니다.
 
@@ -43,6 +43,12 @@ py -3.12 -m venv .venv
 - **[YOLO + LENet 실행 방법](yolo_lenet/README.md)**: 모든 선택 프레임에서 새로 검출하고, 원본에서 읽지 못한 1D 영역에 복원을 적용합니다. BarBeR YOLO 가중치, LENet 가중치, 고정 커밋의 ADNet 소스를 별도로 준비합니다. CPU / CUDA를 선택할 수 있습니다.
 - **[Grounding DINO 실행 방법](grounding_dino/README.md)**: 별도 의존성 파일과 PyTorch 환경을 사용합니다. 기본 모델은 첫 실행 때 Hugging Face에서 내려받습니다.
 
+## Jetson 실험
+
+- [E0–E28 종합 보고서(Word)](bench/results/barcode_experiments_E00-E28_20261221.docx)에 바코드 해독 권수 순위, 실험별 결과, 채택·보류 사유를 정리했습니다.
+- [E23 실측과 서가 평가](bench/results/e23/shelf_supplement/shelf_supplement.md), [E26 재해독 정정](bench/results/e26/correction/report.md), [E27 이미지 재검토](bench/results/e27/alignment_recheck/recheck_report.md)에서 회차별 수치와 안전 검토 범위를 확인할 수 있습니다.
+- [E28 서가 마감 재생 계획](bench/plans/E28_shelf_close_replay_20261221.md)은 검토까지 완료했습니다. 종합 보고서는 2026년 12월 21일에 확보된 실험 결과를 기준으로 합니다.
+
 ## 저장소 구성
 
 ```text
@@ -57,7 +63,7 @@ barcode_detection/
 ├── yolo_lenet/                 # 영상 검출 + 복원 실험
 ├── grounding_dino/             # 프롬프트 기반 검출·프로파일링
 ├── barcode-reader/             # Jetson 책장 스캐너 + 카탈로그 대조
-└── bench/                      # Jetson 벤치마크·실험 스크립트와 결과 (E0~E9)
+└── bench/                      # Jetson 벤치마크·실험 스크립트와 보고서 (E0–E28)
 ```
 
 가상환경, 모델 가중치, 다운로드한 외부 소스, 새 촬영 영상, 생성 결과, `.env`는 `.gitignore`에서 제외합니다. 기존에 추적 중이던 `image/`·`video/` 샘플은 유지합니다. 상위 작업 폴더의 대용량 영상과 실험 출력은 이 저장소에 포함하지 않습니다.

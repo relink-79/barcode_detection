@@ -1,0 +1,224 @@
+{
+  "schema": "e26_saved_data_correction_v1",
+  "original_e26_output_manifest_sha256": "ac697fe5f934bd98eb5fca00d7b104f594874b7ca822498f3f6813cc12d8df85",
+  "scope": "saved E22/E23/E24/E25/E26 artifacts only; no source video open, decoder call, GPU use, or prior-artifact overwrite",
+  "missing_e25_recognized_fields": [
+    {
+      "cfg": "e23_s2",
+      "field": "recognized_books",
+      "source": "results/e25/e23_reproduction.json",
+      "handling": "recomputed from E23 e21_final_obs.json ∩ GT; no empty default"
+    },
+    {
+      "cfg": "e23_s4",
+      "field": "recognized_books",
+      "source": "results/e25/e23_reproduction.json",
+      "handling": "recomputed from E23 e21_final_obs.json ∩ GT; no empty default"
+    },
+    {
+      "cfg": "e23_s0",
+      "field": "recognized_books",
+      "source": "results/e25/e23_reproduction.json",
+      "handling": "recomputed from E23 e21_final_obs.json ∩ GT; no empty default"
+    },
+    {
+      "cfg": "e23_s3",
+      "field": "recognized_books",
+      "source": "results/e25/e23_reproduction.json",
+      "handling": "recomputed from E23 e21_final_obs.json ∩ GT; no empty default"
+    },
+    {
+      "cfg": "e23_s1",
+      "field": "recognized_books",
+      "source": "results/e25/e23_reproduction.json",
+      "handling": "recomputed from E23 e21_final_obs.json ∩ GT; no empty default"
+    }
+  ],
+  "per_run": {
+    "e23_s2": {
+      "offset": 2,
+      "e22_recognized": 297,
+      "e23_recognized": 297,
+      "e26_recognized": 298,
+      "recognized_added": [
+        "0125775"
+      ],
+      "recognized_removed": [],
+      "e22_located": 291,
+      "e23_located": 291,
+      "e26_located": 292,
+      "located_added": [
+        "0125775"
+      ],
+      "located_removed": [],
+      "e23_observation_rows": 8721,
+      "e26_observation_rows": 8795,
+      "added_observation_rows": 74,
+      "existing_observation_multiset_preserved": true,
+      "e22_e23_recognized_sets_equal": true,
+      "e22_e23_located_sets_equal": true,
+      "original_e26_baseline_recognized_count": 0,
+      "original_e26_recognized_added_count": 298
+    },
+    "e23_s4": {
+      "offset": 4,
+      "e22_recognized": 298,
+      "e23_recognized": 298,
+      "e26_recognized": 298,
+      "recognized_added": [],
+      "recognized_removed": [],
+      "e22_located": 293,
+      "e23_located": 293,
+      "e26_located": 293,
+      "located_added": [],
+      "located_removed": [],
+      "e23_observation_rows": 8731,
+      "e26_observation_rows": 8820,
+      "added_observation_rows": 89,
+      "existing_observation_multiset_preserved": true,
+      "e22_e23_recognized_sets_equal": true,
+      "e22_e23_located_sets_equal": true,
+      "original_e26_baseline_recognized_count": 0,
+      "original_e26_recognized_added_count": 298
+    },
+    "e23_s0": {
+      "offset": 0,
+      "e22_recognized": 297,
+      "e23_recognized": 297,
+      "e26_recognized": 297,
+      "recognized_added": [],
+      "recognized_removed": [],
+      "e22_located": 293,
+      "e23_located": 293,
+      "e26_located": 293,
+      "located_added": [],
+      "located_removed": [],
+      "e23_observation_rows": 8732,
+      "e26_observation_rows": 8821,
+      "added_observation_rows": 89,
+      "existing_observation_multiset_preserved": true,
+      "e22_e23_recognized_sets_equal": true,
+      "e22_e23_located_sets_equal": true,
+      "original_e26_baseline_recognized_count": 0,
+      "original_e26_recognized_added_count": 297
+    },
+    "e23_s3": {
+      "offset": 3,
+      "e22_recognized": 297,
+      "e23_recognized": 297,
+      "e26_recognized": 298,
+      "recognized_added": [
+        "0191833"
+      ],
+      "recognized_removed": [],
+      "e22_located": 290,
+      "e23_located": 290,
+      "e26_located": 291,
+      "located_added": [
+        "0191833"
+      ],
+      "located_removed": [],
+      "e23_observation_rows": 8711,
+      "e26_observation_rows": 8819,
+      "added_observation_rows": 108,
+      "existing_observation_multiset_preserved": true,
+      "e22_e23_recognized_sets_equal": true,
+      "e22_e23_located_sets_equal": true,
+      "original_e26_baseline_recognized_count": 0,
+      "original_e26_recognized_added_count": 298
+    },
+    "e23_s1": {
+      "offset": 1,
+      "e22_recognized": 297,
+      "e23_recognized": 297,
+      "e26_recognized": 298,
+      "recognized_added": [
+        "0250937"
+      ],
+      "recognized_removed": [],
+      "e22_located": 291,
+      "e23_located": 291,
+      "e26_located": 292,
+      "located_added": [
+        "0250937"
+      ],
+      "located_removed": [],
+      "e23_observation_rows": 8714,
+      "e26_observation_rows": 8789,
+      "added_observation_rows": 75,
+      "existing_observation_multiset_preserved": true,
+      "e22_e23_recognized_sets_equal": true,
+      "e22_e23_located_sets_equal": true,
+      "original_e26_baseline_recognized_count": 0,
+      "original_e26_recognized_added_count": 298
+    }
+  },
+  "corrected_summary": {
+    "recognized_additions": 3,
+    "recognized_losses": 0,
+    "located_additions": 3,
+    "located_losses": 0,
+    "existing_observation_multisets_preserved": true
+  },
+  "fixed_checks": [
+    {
+      "check": "missing_fields_raise_instead_of_becoming_zero",
+      "passed": true,
+      "missing_e25_fields_detected": 5
+    },
+    {
+      "check": "E22_E23_same_offset_sets_match_recomputed_E23",
+      "passed": true
+    },
+    {
+      "check": "E26_counts_recomputed_from_final_observations",
+      "passed": true
+    },
+    {
+      "check": "all_E23_observation_multiplicities_preserved",
+      "passed": true
+    },
+    {
+      "check": "recognized_additions_have_accepted_retry_sources",
+      "passed": true
+    },
+    {
+      "check": "E13_actual_and_restored_baseline_and_retry_reproduced",
+      "passed": true
+    },
+    {
+      "check": "E13_pending_signature_pairs_joined_to_E24_member_ids",
+      "passed": true,
+      "actual": {
+        "signature_pair_additions": 11,
+        "existing_groups": 8,
+        "true_new_groups": 3,
+        "same_representative_evidence_additions": 5,
+        "representative_changes": 3
+      },
+      "restored": {
+        "signature_pair_additions": 11,
+        "existing_groups": 8,
+        "true_new_groups": 3,
+        "same_representative_evidence_additions": 6,
+        "representative_changes": 2
+      }
+    },
+    {
+      "check": "new_0152735_groups_are_only_offsets_0_1_4",
+      "passed": true
+    },
+    {
+      "check": "E26_held_rows_require_multiple_outputs",
+      "passed": true
+    },
+    {
+      "check": "new_unlisted_and_other_shelf_deltas_absent",
+      "passed": true
+    },
+    {
+      "check": "0250937_current_frame_only_label_is_explicit",
+      "passed": true
+    }
+  ]
+}

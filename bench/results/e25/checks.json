@@ -1,0 +1,151 @@
+{
+  "plan_sha256": "3d1dee880414d46113f61fcf8ec2d86c154f4e70edd9e2c542cf9423b18d98e4",
+  "plan_sha_matches": true,
+  "active_supervised_workers": 0,
+  "e23_reproduction": {
+    "all_snapshot_frames_exact": true,
+    "all_snapshot_rounds_match_saved_base": true,
+    "all_base_match_e15": true,
+    "all_schedules_exact": true,
+    "all_merge_replays_exact": true,
+    "all_e23_box_candidate_records_match_e21_merge": true,
+    "union_schedule_once_each": true,
+    "all_final_reconstructions_exact": true,
+    "all_recognized_sets_match_e22": true,
+    "all_located_sets_match_e22": true,
+    "all_recognized_sets_match_supplement": true,
+    "all_located_sets_match_supplement": true
+  },
+  "fixed_cases": [
+    {
+      "name": "code128_plus_itf_keeps_one_code128_candidate",
+      "passed": true,
+      "detail": {
+        "k": 687,
+        "box_index": 0,
+        "all_formats": [
+          "Code 128",
+          "ITF"
+        ],
+        "code128_inside": 1
+      }
+    },
+    {
+      "name": "two_inside_code128_outputs_block_candidate",
+      "passed": true,
+      "detail": {
+        "inside_code128": 2,
+        "itf_count": 1
+      }
+    },
+    {
+      "name": "five_px_detection_boundary_is_inclusive",
+      "passed": true,
+      "detail": {
+        "inclusive_center": [
+          15.0,
+          5.0
+        ],
+        "just_outside": [
+          15.0001,
+          5.0
+        ]
+      }
+    },
+    {
+      "name": "same_frame_duplicate_and_distinct_centers_preserved",
+      "passed": true,
+      "detail": {
+        "exact_duplicate_count": 2,
+        "unique_center_keys": 2
+      }
+    },
+    {
+      "name": "base_other_text_conflict_at_25px_is_excluded",
+      "passed": true,
+      "detail": {
+        "disposition": "conflict_with_base_other_text"
+      }
+    },
+    {
+      "name": "same_text_base_duplicate_at_25px_is_excluded",
+      "passed": true,
+      "detail": {
+        "disposition": "duplicate_with_base_same_text"
+      }
+    },
+    {
+      "name": "fixed_reference_box_edges_are_inclusive",
+      "passed": true,
+      "detail": {
+        "k": 15,
+        "track_id": 0,
+        "point": [
+          1694.4,
+          328.9
+        ]
+      }
+    },
+    {
+      "name": "final_one_decimal_rounding_transition_recorded",
+      "passed": true,
+      "detail": {
+        "raw": "맞음",
+        "rounded": "확인 불가(없음)"
+      }
+    },
+    {
+      "name": "same_frame_only_label_read_is_not_other_frame_evidence",
+      "passed": true,
+      "detail": {
+        "label_evidence": {
+          "status": "current_frame_only",
+          "selected_track_id": 0,
+          "label": "0000001",
+          "label_source": "cache7",
+          "label_frames": [
+            10
+          ],
+          "other_frames": [],
+          "same_exact_e0_output": false
+        }
+      }
+    },
+    {
+      "name": "exact_saved_e0_output_identity_is_detected",
+      "passed": true,
+      "detail": {
+        "candidate_key": [
+          10,
+          0,
+          "gray",
+          2,
+          "0000001"
+        ],
+        "label_evidence": {
+          "status": "current_frame_only",
+          "selected_track_id": 0,
+          "label": "0000001",
+          "label_source": "cache7",
+          "label_frames": [
+            10
+          ],
+          "other_frames": [],
+          "same_exact_e0_output": true
+        }
+      }
+    }
+  ],
+  "e0_dimensions_ok": true,
+  "e0_all_seven_variants_analyzed_once": true,
+  "no_video_opened": true,
+  "no_decoder_replay": true,
+  "no_gpu": true,
+  "every_variant_has_result": true,
+  "total_detail_rows": 122843,
+  "e23_location_union_count": 294,
+  "position_unconfirmed_count": 4,
+  "all_input_hashes_unchanged": true,
+  "all_fixed_cases_passed": true,
+  "status": "passed"
+}
