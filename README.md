@@ -1,82 +1,41 @@
-# 도서관 장서 점검용 바코드 디코더 & 스캐너
+# 도서관 장서점검 바코드 디코더 & 스캐너
 
-학술정보관 장서 관리 로봇 산학협력 프로젝트에서 작성한 코드 중 핵심 파이썬 소스만 따로 정리한 저장소입니다.  
-도서관 서가를 이동하면서 찍은 영상에서 모션 블러나 조명 반사가 심한 Code128 바코드를 읽고, 서가 위치와 소장 목록을 대조해 오배열 도서를 찾는 데 사용했습니다.
+학술정보관 장서 관리 로봇 산학협력 프로젝트에서 만든 바코드 인식 및 서가 스캔 코드입니다.  
+로봇이 서가 통로를 이동하면서 촬영한 영상에서 모션 블러·조명 반사·배경 간섭이 심한 1D Code128 바코드(도서 7자리 등록번호, 서가 위치 라벨)를 읽고, 도서관 소장 목록과 대조해 오배열 도서를 찾습니다.
 
-> 학습된 가중치(`.pt`, `.onnx`, `.engine`), 데이터셋, 테스트 영상, 발표 자료 등은 용량 문제로 제외했습니다.
+- 폴더 및 파일별 역할 요약: [docs/STRUCTURE.md](docs/STRUCTURE.md)
+- 설치 및 학습·실행 방법: [docs/USAGE.md](docs/USAGE.md)
 
-## 폴더 구성
+> 학습 가중치(`.pt`, `.onnx`, `.engine`), 데이터셋, 테스트 영상 등은 용량 문제로 제외했습니다.
 
-```text
-.
-├── decoder/          # 흐린 Code128 바코드 디코더 학습 · 추론 · ONNX 변환
-│   ├── src/          # 고정 자리수 멀티헤드 CNN (ResNet50 -> MobileNetV2 증류)
-│   ├── src_ctc/      # 가변 폭 2D+1D CNN / BiGRU + CTC 디코더 및 영상 평가
-│   ├── tests/        # 파이프라인 단위 테스트
-│   └── requirements.txt
-└── scanner/          # Jetson Orin Nano용 실시간 / 녹화 영상 스캐너 및 장서 대조
-    ├── scanner.py        # AR0234 카메라 실시간 스캔 파이프라인
-    ├── video_scanner.py  # 녹화 영상 오프라인 분석
-    ├── detectors.py      # YOLO / RT-DETR 바코드 영역 검출
-    ├── decoding.py       # ZXing, Dynamsoft, 자체 ONNX/TensorRT 디코더 연동
-    ├── restormer_arch.py # 디블러링 필터용 Restormer 모델 정의
-    ├── inventory.py      # 도서 바코드 - 서가 라벨 매칭
-    ├── lite_shelf.py     # 경량 서가 트래커
-    ├── shelf_tracking.py # 서가 이동 추적
-    ├── shelf_ocr.py      # 서가 표지 OCR 보조
-    ├── catalog_check.py  # 소장 도서 목록(.xlsx) 대조 및 오배열 리포트 생성
-    ├── mapping.py        # 스캔 구간 파노라마 / 오버레이 생성
-    ├── web_viewer.py     # 결과 확인용 로컬 웹 뷰어
-    ├── start.sh          # Jetson 실시간 스캐너 실행 스크립트
-    └── start-video.sh    # Jetson 영상 분석 실행 스크립트
-```
+## 추론 파이프라인
 
-## 1. 바코드 디코더 (`decoder/`)
+세로 책등 영상을 90° 회전해 YOLOv8s로 바코드 영역을 잡은 뒤, 양끝 Quiet Zone(14%)을 남겨 크롭합니다. 1차로 경량 CNN-CTC 모델(`v4_clean`)을 통과시키고 Mod 103 체크섬과 0°/180° 방향을 검증하며, 실패한 크롭(~10%)만 샤프닝 후 BiGRU 폴백으로 재추론합니다.
 
-도서관에서 쓰는 **7자리 도서 등록번호**(`0395116`)와 **서가 위치 바코드**(`4F-1-A-5-f`)가 이동 촬영 시 심하게 뭉개지는 문제를 해결하려고 두 가지 방식을 구현했습니다.
+![추론 파이프라인 구조](docs/images/inference_pipeline.png)
 
-- **`src/` (멀티헤드 분류 + Smart Inference)**  
-  ResNet50(Teacher)을 학습한 뒤 MobileNetV2(Student)로 지식 증류해서 경량화했습니다. Code128 Mod 103 체크섬 헤드를 같이 예측해 오인식을 걸러냅니다.
-- **`src_ctc/` (가변 폭 CNN / BiGRU + CTC)**  
-  가로 비율을 유지한 채 `H=64`로 리사이즈하고 2D+1D CNN(또는 BiGRU)으로 107개 Code128 심볼 시퀀스를 CTC로 디코딩합니다. 도서·서가뿐 아니라 일반 Code128도 읽을 수 있고, `mine_blur_tracks.py`로 실제 영상에서 블러 트랙을 뽑아 추가 학습하는 스크립트도 포함돼 있습니다.
+## 경량 디코더 아키텍처 (`decoder/src_ctc`)
 
-### 설치 및 실행 예시
+고정 크기 리사이즈(320×96)를 쓰던 기존 ResNet50(25M, 116.1MB) 방식은 막대 비율이 왜곡되고 배경 텍스트에 취약했습니다. 종횡비를 유지한 가변 너비 입력(`H=64, W=128~512`)에 2D+1D CNN과 Vertical Attention Pooling을 결합해 1.66M(ONNX 6.33MB, TensorRT FP16 약 3.16MB)으로 줄였습니다.
 
-```bash
-cd decoder
-pip install -r requirements.txt
-```
+![경량 가변 너비 CNN-CTC 디코더 아키텍처](docs/images/decoder_architecture.png)
 
-```bash
-# 멀티헤드 Teacher / Student 학습
-python -m src.train --backbone resnet50 --epochs 30 --batch-size 128 --output-dir checkpoints/teacher_resnet50
-python -m src.train --backbone mobilenet_v2 --epochs 30 --batch-size 192 --teacher-ckpt checkpoints/teacher_resnet50/best.pt --output-dir checkpoints/student_mobilenetv2
+## 검증 결과
 
-# CTC 모델 학습 및 ONNX 변환
-python -m src_ctc.train --epochs 40 --output-dir checkpoints/ctc_cnn
-python -m src_ctc.export_onnx --ckpt checkpoints/ctc_cnn/best.pt --out exports/ctc_barcode.onnx
+### 모델 경량화 및 주행 영상 디코딩 비교
 
-# 테스트 실행
-pytest tests/
-```
+기존 ResNet50 대비 ONNX 파일 크기를 약 18.3배 줄였고, 실제 4층 서가 주행 영상(868프레임) 기준 정상 해독률을 54.9%에서 90.0%(BiGRU 폴백 포함 92.6%)까지 끌어올렸습니다.
 
-Jetson Orin Nano에서는 변환한 ONNX 파일을 `trtexec`로 FP16 엔진으로 빌드해 사용했습니다.
+![모델 용량 및 주행 영상 디코딩 성공률 비교](docs/images/model_comparison.png)
 
-```bash
-trtexec --onnx=ctc_barcode.onnx --saveEngine=ctc_barcode_fp16.engine --fp16
-```
+### Jetson Orin Nano FP16 실로봇 적용 결과
 
-## 2. 스캐너 및 장서 대조 (`scanner/`)
+실제 Jetson Orin Nano(TensorRT FP16) 환경에서 동일 주행 영상을 테스트했을 때 `v4_clean` 교체만으로 정상 인식 건수가 145건에서 156건(+11건)으로 늘었습니다. (BiGRU 3.25M 모델은 FP16에서 수치 불안정이 발생해 Jetson 1차 모델로는 CNN을 사용했습니다.)
 
-Jetson Orin Nano 환경에서 카메라 입력(`scanner.py`)이나 녹화 영상(`video_scanner.py`)을 받아 아래 순서로 처리합니다.
+![V4 Clean 학습 곡선 및 Jetson FP16 테스트 결과](docs/images/jetson_result.png)
 
-1. YOLO 등으로 프레임 내 바코드 영역 검출 (`detectors.py`)
-2. 선명도가 높은 프레임을 고른 뒤 ZXing, 자체 CTC/ResNet ONNX·TensorRT 모델, 필요 시 Restormer 디블러링 필터로 디코딩 (`decoding.py`)
-3. 서가 라벨과 인접한 도서 바코드를 묶어 서가별 장서 목록 구성 (`inventory.py`, `lite_shelf.py`, `shelf_tracking.py`)
-4. 도서관 소장 목록 엑셀(`.xlsx`)과 비교해 위치가 잘못된 도서 정리 (`catalog_check.py`)
-5. 구간별 이미지와 매칭 결과를 HTML/웹 뷰어로 출력 (`mapping.py`, `web_viewer.py`)
+## 작업 중 해결한 주요 문제
 
-### 참고 사항
-- `scanner/models/` 경로에 검출기 및 디코더 ONNX/TensorRT 엔진 파일이 있어야 실행됩니다.
-- Dynamsoft 디코더 옵션을 쓸 경우 환경변수 `DYNAMSOFT_LICENSE_KEY`를 설정해야 합니다.
-- `start.sh`, `start-video.sh`는 Jetson 장비의 가상환경 경로에 맞춰져 있으므로 다른 환경에서 실행할 때는 경로를 수정해 주세요.
+- **자기지도 학습셋 오라벨링**: ByteTrack으로 영상에서 크롭을 자동 수집할 때 밀집 책등에서 ID-Switch가 일어나 일부 라벨이 옆 책 번호로 섞이는 문제가 있었습니다. 원본 추론값과 라벨이 일치하는 160장만 남기고 정제한 뒤 인식률이 회복됐습니다.
+- **BiGRU 실제 데이터 암기 현상**: 소량 실제 크롭(258장)을 반복 학습하자 BiGRU가 배경만 보고 특정 번호를 외워 출력하는 문제가 생겼습니다. 실제 데이터 혼합을 빼고 랜덤 합성 데이터로 재학습해 폴백 용도로 안정화했습니다.
+- **크롭 여백 조정**: 세로 패딩을 1차부터 크게 주면 인접 책 바코드가 같이 들어와 성능이 떨어졌습니다. 1차에서는 바코드 길이 방향 14% 여백만 주고, 세로 패딩·샤프닝은 실패 크롭 폴백에만 적용했습니다.
