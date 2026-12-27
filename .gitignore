@@ -1,7 +1,40 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-yolo8vs/.git.backup/
-yolo8vs/models/
-video_detection/models/
-video_detection/results/
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Models, datasets, runtime outputs
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.bin
+*.apk
+*.mp4
+*.avi
+*.mkv
+*.xlsx
+*.csv
+checkpoints/
+exports/
+models/
+results/
+mined_dataset/
+verified_dataset/
+samples/
+testvideo/
+errorcase/
+packages/
+extra/
+ocr/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

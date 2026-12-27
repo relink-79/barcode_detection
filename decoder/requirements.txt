@@ -1,0 +1,10 @@
+# PyTorch with CUDA 12.8 for RTX 5060 Ti (Blackwell / sm_120):
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7.0
+torchvision>=0.22.0
+numpy>=2.0.0
+opencv-python>=4.10.0
+pillow>=10.0.0
+onnx>=1.17.0
+onnxruntime>=1.20.0
+tqdm>=4.66.0
